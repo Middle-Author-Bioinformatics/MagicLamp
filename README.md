@@ -2,7 +2,7 @@
 
 A shared, maintained suite for screening protein sequences and genomes against
 curated HMM libraries. `MagicLamp.py` dispatches only the `latest/` package
-(version 4.0.1). Historical implementations are labeled and retained in `legacy/`.
+(version 4.1.0). Historical implementations are labeled and retained in `legacy/`.
 AbxGenie and BTEXGenie are excluded from this version.
 
 ## Install
@@ -91,6 +91,7 @@ unknown options are rejected.
 | MotiliGenie | `hmms/motility` | 61 | TC |
 | RiboGenie | `hmms/ribo` | 266 | TC |
 | ResistiGenie | `hmms/resist` | 55 | TC |
+| AMRGenie | `hmms/amr` | 27 AMR + 19 broad-domain profiles | NCBI TC; Pfam GA for separate context evidence |
 | SporeGenie | `hmms/spore` | 83 | TC |
 | GasGenie | `hmms/gas` | 26 | Curated sequence score + E ≤ 0.1 |
 | PlasticGenie | `hmms/plastics` | 50 | TC |
@@ -157,6 +158,30 @@ GramGenie's six requested Pfam profiles are cell-wall-associated domains and
 sortase; individual matches do not establish cell-wall anchoring or taxonomy.
 ResistiGenie's historical stress/resistance annotations also need biological
 interpretation; this release does not convert them into validated AMR calls.
+
+## AMRGenie: S. aureus marker panel
+
+AMRGenie screens the supplied *S. aureus* AMR target panel using original NCBI
+AMRFinder family profiles and separate Pfam domain profiles. It runs through the
+same engine as the other genies and supports all three input modes above.
+
+```bash
+magiclamp AMRGenie -bin_dir /path/to/genomes -bin_ext fna -out amr_results -t 24
+# Existing protein predictions:
+magiclamp AMRGenie -bin_dir /path/to/proteins -bin_ext faa --orfs -out amr_proteins -t 24
+```
+
+Alongside the common outputs, `amr_family_hits.csv` contains curated AMR family
+evidence, `amr_category_summary.csv` groups distinct proteins by the panel's drug
+classes, and `amr_marker_summary.csv` reports coverage/status for all 41 targets
+in every sample. Broad domains are counted separately from AMR-family evidence.
+The detailed CSV includes mechanism, candidate targets, source classification,
+and interpretation. These reports do not predict susceptibility.
+
+Several requested genes have group-level HMMs or broad domains only. Native
+targets require variant analysis; 23S rRNA requires nucleotide analysis and is
+explicitly unassessed. [AMRGenie documentation](docs/AMRGenie.md) lists coverage,
+unresolved targets, statuses, output schemas, and reproducible model updates.
 
 ## Development and status
 

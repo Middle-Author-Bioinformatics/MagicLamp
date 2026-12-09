@@ -75,7 +75,7 @@ class Temporary(unittest.TestCase):
 
 class CoreTests(Temporary):
     def test_catalogue_and_exclusions(self):
-        self.assertEqual(len(GENIES), 15)
+        self.assertEqual(len(GENIES), 16)
         self.assertEqual(resolve_name('iron'), 'FeGenie')
         for value in ['AbxGenie', 'abx', 'antibiotics', 'BTEXGenie', 'btex']:
             with self.assertRaisesRegex(ValueError, 'excluded'):
@@ -93,7 +93,7 @@ class CoreTests(Temporary):
                 self.assertTrue(all(m.annotation_source and m.category for m in models))
                 self.assertTrue(all(m.policy in {'ga', 'tc', 'score', 'classifier'} for m in models))
                 total += len(models)
-        self.assertEqual(total, 944)
+        self.assertEqual(total, 990)
 
     def test_override_requires_reviewed_checksums(self):
         library = self.root / 'gram'

@@ -1,2 +1,4 @@
 include setup.sh magiclamp.paths environment.yml environment-plots.yml
 recursive-include docs *.md *.json *.tsv
+include scripts/update_amr_hmms.py
+recursive-include tests/fixtures *.faa *.json
