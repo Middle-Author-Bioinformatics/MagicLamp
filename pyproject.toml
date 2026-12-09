@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "magiclamp-bio"
-version = "4.0.1"
+version = "4.1.0"
 description = "Curated microbial HMM screening with the MagicLamp genie suite"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
@@ -31,5 +31,5 @@ include-package-data = false
 magiclamp_models = "hmms"
 
 [tool.setuptools.package-data]
-latest = ["manifests/*.tsv", "fixtures/*.fna", "fixtures/README.md"]
-magiclamp_models = ["*/*.hmm", "*/*.HMM", "*/*/*.hmm", "*/*/*.HMM", "*/*/*/*.hmm", "*/*/*/*.HMM", "*/*/*/*/*.hmm", "*/*/*/*/*.HMM", "iron/iron_reduction/non-aligned/TherJR_SLCs.faa", "iron/iron_reduction/non-aligned/geobacter_PCCs.faa", "gram/models.tsv", "gram/README.md"]
+latest = ["manifests/*.tsv", "manifests/*.json", "fixtures/*.fna", "fixtures/README.md"]
+magiclamp_models = ["*/*.hmm", "*/*.HMM", "*/*/*.hmm", "*/*/*.HMM", "*/*/*/*.hmm", "*/*/*/*.HMM", "*/*/*/*/*.hmm", "*/*/*/*/*.HMM", "iron/iron_reduction/non-aligned/TherJR_SLCs.faa", "iron/iron_reduction/non-aligned/geobacter_PCCs.faa", "gram/models.tsv", "gram/README.md", "amr/sources.json", "amr/README.md"]

@@ -1,0 +1,221 @@
+{
+  "source_url": "https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/latest/AMRProt.fa",
+  "source_db_version": "2026-10-29.1",
+  "controls": [
+    {
+      "protein_id": "ref01",
+      "gene": "mecA",
+      "expected_model": "NF000409.1",
+      "source_header": "WP_000721306.1|1|1|mecA|mecA|insensitivity|2|METHICILLIN|BETA-LACTAM|PBP2a_family_beta-lactam-resistant_peptidoglycan_transpeptidase_MecA",
+      "sequence_sha256": "9cefa88d052a70c1e0d0f4bce903897f0f79a8761715d5deda7a873052d7dedf"
+    },
+    {
+      "protein_id": "ref02",
+      "gene": "mecC",
+      "expected_model": "NF000407.1",
+      "source_header": "WP_000725529.1|1|1|mecC|mecC|insensitivity|2|METHICILLIN|BETA-LACTAM|PBP2a_family_beta-lactam-resistant_peptidoglycan_transpeptidase_MecC",
+      "sequence_sha256": "47a4098b555d3809a1e6ae77cbf8ab2b1183b3fff534abe71a041103703d517d"
+    },
+    {
+      "protein_id": "ref03",
+      "gene": "blaZ",
+      "expected_model": "NF033139.1",
+      "source_header": "WP_000733274.1|1|1|blaZ|blaZ|hydrolase|2|BETA-LACTAM|BETA-LACTAM|penicillin-hydrolyzing_class_A_beta-lactamase_BlaZ",
+      "sequence_sha256": "ee68d340b9a855e8731e2fafc3f2542778cb240863d039573120c471e4641b8f"
+    },
+    {
+      "protein_id": "ref04",
+      "gene": "erm(A)",
+      "expected_model": "NF012222.1",
+      "source_header": "WP_000810833.1|1|1|erm(A)|erm(A)|target_modification|2|AZITHROMYCIN/CLARITHROMYCIN/CLINDAMYCIN/ERYTHROMYCIN/TELITHROMYCIN|LINCOSAMIDE/MACROLIDE|23S_rRNA_(adenine(2058)-N(6))-methyltransferase_Erm(A)",
+      "sequence_sha256": "3ed136b5852b3c1cd72973c39f9ce69725c87ede057cefd4e572042bf7c4fa55"
+    },
+    {
+      "protein_id": "ref05",
+      "gene": "erm(B)",
+      "expected_model": "NF012220.1",
+      "source_header": "WP_001038790.1|1|1|erm(B)|erm(B)|target_modification|2|CLINDAMYCIN/ERYTHROMYCIN/STREPTOGRAMIN_B|LINCOSAMIDE/MACROLIDE/STREPTOGRAMIN|23S_rRNA_(adenine(2058)-N(6))-methyltransferase_Erm(B)",
+      "sequence_sha256": "11fbe166ed5d312b23b62e5f69352a0646232861b5ca252d510410dc3205f0b9"
+    },
+    {
+      "protein_id": "ref06",
+      "gene": "erm(C)",
+      "expected_model": "NF012219.1",
+      "source_header": "WP_001003260.1|1|1|erm(C)|erm(C)|target_modification|2|CLINDAMYCIN/ERYTHROMYCIN/STREPTOGRAMIN_B/TYLOSIN|LINCOSAMIDE/MACROLIDE/STREPTOGRAMIN|23S_rRNA_(adenine(2058)-N(6))-methyltransferase_Erm(C)",
+      "sequence_sha256": "0980329c18678d960fdcd9e0de1cb7698118287e4d7b22951a7a61f601457d5e"
+    },
+    {
+      "protein_id": "ref07",
+      "gene": "msr(A)",
+      "expected_model": "NF000256.1",
+      "source_header": "WP_000438874.1|1|1|msr(A)|msr(A)|target_protection|2|ERYTHROMYCIN/STREPTOGRAMIN_B|MACROLIDE/STREPTOGRAMIN|ABC-F_type_ribosomal_protection_protein_Msr(A)",
+      "sequence_sha256": "ab80fb172fff1c52b749b8b3188741f962df46f367cddd21c92a627277436ed8"
+    },
+    {
+      "protein_id": "ref08",
+      "gene": "tet(K)",
+      "expected_model": "NF012183.0",
+      "source_header": "WP_000492283.1|1|1|tet(K)|tet(K)|efflux|2|TETRACYCLINE|TETRACYCLINE|tetracycline_efflux_MFS_transporter_Tet(K)",
+      "sequence_sha256": "42d6db5b4922d012709ac8fc07b018b3b0c93e98f1ba62f9ebe9d255249d8e62"
+    },
+    {
+      "protein_id": "ref09",
+      "gene": "tet(L)",
+      "expected_model": "NF012185.0",
+      "source_header": "WP_001574277.1|1|1|tet(L)|tet(L)|efflux|2|TETRACYCLINE|TETRACYCLINE|tetracycline_efflux_MFS_transporter_Tet(L)",
+      "sequence_sha256": "75f2da1b3b9d92b12b9357cc776e7947ea05a760ed054cfc22d7da1277a471b0"
+    },
+    {
+      "protein_id": "ref10",
+      "gene": "tet(M)",
+      "expected_model": "NF012155.1",
+      "source_header": "WP_000691727.1|1|1|tet(M)|tet(M)|target_protection|2|TETRACYCLINE|TETRACYCLINE|tetracycline_resistance_ribosomal_protection_protein_Tet(M)",
+      "sequence_sha256": "002044d3369805911c5d790db51aaa84f77a13c8a27c3eec600aba3ba172f9ad"
+    },
+    {
+      "protein_id": "ref11",
+      "gene": "tet(O)",
+      "expected_model": "NF033148.1",
+      "source_header": "WP_000691759.1|1|1|tet(O)|tet(O)|target_protection|2|TETRACYCLINE|TETRACYCLINE|tetracycline_resistance_ribosomal_protection_protein_Tet(O)",
+      "sequence_sha256": "7339bada6487d88c718d4933e55545fdfbd7d9ad2ccbd792eb1b1c098559ac2a"
+    },
+    {
+      "protein_id": "ref12",
+      "gene": "lnu(A)",
+      "expected_model": "NF000236.1",
+      "source_header": "WP_000700648.1|1|1|lnu(A)|lnu(A)|nucleotidyltransferase|2|LINCOSAMIDE|LINCOSAMIDE|lincosamide_nucleotidyltransferase_Lnu(A)",
+      "sequence_sha256": "72e2a93e09ca58224ebb867ddc1382036031f6a0d54b1fab4abf456a64ffb241"
+    },
+    {
+      "protein_id": "ref13",
+      "gene": "lnu(B)",
+      "expected_model": "NF000235.3",
+      "source_header": "WP_002294514.1|1|1|lnu(B)|lnu(B)|nucleotidyltransferase|2|LINCOSAMIDE|LINCOSAMIDE|lincosamide_nucleotidyltransferase_Lnu(B)",
+      "sequence_sha256": "dcb39fe77b74915b6824eb01c780aef3074de123ee3274ee13b945bf649b3891"
+    },
+    {
+      "protein_id": "ref14",
+      "gene": "vga(A)",
+      "expected_model": "NF000170.2",
+      "source_header": "WP_002440627.1|1|1|vga(A)|vga(A)|target_protection|2|LINCOSAMIDE|LINCOSAMIDE|ABC-F_type_ribosomal_protection_protein_Vga(A)",
+      "sequence_sha256": "c00c1cbedda42f023bf0f6904f17ef37fc425b64cb6df529b8b4fd43ae7f8277"
+    },
+    {
+      "protein_id": "ref15",
+      "gene": "dfrG",
+      "expected_model": "NF000143.1",
+      "source_header": "WP_000868795.1|1|1|dfrG|dfrG|insensitivity|2|TRIMETHOPRIM|TRIMETHOPRIM|trimethoprim-resistant_dihydrofolate_reductase_DfrG",
+      "sequence_sha256": "9f040f5ab99aabad8a644a7a9446a5383cd05fe3fc5fbadeb75014a1ba6f47e0"
+    },
+    {
+      "protein_id": "ref16",
+      "gene": "dfrK",
+      "expected_model": "NF000332.1",
+      "source_header": "WP_012779617.1|1|1|dfrK|dfrK|insensitivity|2|TRIMETHOPRIM|TRIMETHOPRIM|trimethoprim-resistant_dihydrofolate_reductase_DfrK",
+      "sequence_sha256": "8c5a67b4636bca675d09ad245c37b140b59bac3b57b317439ee15aa9b1e5aae7"
+    },
+    {
+      "protein_id": "ref17",
+      "gene": "cfr",
+      "expected_model": "NF000424.4",
+      "source_header": "WP_001010505.1|1|1|cfr|cfr|target_modification|2|CHLORAMPHENICOL/CLINDAMYCIN/FLORFENICOL/LINEZOLID/STREPTOGRAMIN_B/TIAMULIN/VIRGINIAMYCIN|LINCOSAMIDE/OXAZOLIDINONE/PHENICOL/PLEUROMUTILIN/STREPTOGRAMIN|23S_rRNA_(adenine(2503)-C(8))-methyltransferase_Cfr",
+      "sequence_sha256": "fba800392d6140b7063fa3d85ed4c4eb231d04baab250b9e435ceada4abf75f1"
+    },
+    {
+      "protein_id": "ref18",
+      "gene": "optrA",
+      "expected_model": "NF000514.1",
+      "source_header": "WP_063854496.1|1|1|optrA|optrA|target_protection|2|FLORFENICOL/OXAZOLIDINONE|OXAZOLIDINONE/PHENICOL|ABC-F_type_ribosomal_protection_protein_OptrA",
+      "sequence_sha256": "623c52d299cf3b851aed333bccfe6dcba80b5d3c602e44ef52b43c985be272e1"
+    },
+    {
+      "protein_id": "ref19",
+      "gene": "vanA",
+      "expected_model": "NF012217.1",
+      "source_header": "WP_001079845.1|1|1|vanA|vanA|re-structuring_of_the_cell_wall|2|VANCOMYCIN|GLYCOPEPTIDE|D-alanine--(R)-lactate_ligase_VanA",
+      "sequence_sha256": "61b422a6adb27516efa75cd890a31be743d1607120dc2c256c1b5ae177cc726d"
+    },
+    {
+      "protein_id": "ref20",
+      "gene": "vanH",
+      "expected_model": "NF000492.1",
+      "source_header": "WP_063856709.1|1|1|vanH|vanH|re-structuring_of_the_cell_wall|2|VANCOMYCIN|GLYCOPEPTIDE|D-lactate_dehydrogenase_VanH",
+      "sequence_sha256": "12bee2ec26d4e7294fa95c7901eff10b3aa67dd8624e35acf28bba404b3da2bd"
+    },
+    {
+      "protein_id": "ref21",
+      "gene": "vanX-A",
+      "expected_model": "NF033115.1",
+      "source_header": "WP_000402347.1|1|1|vanX-A|vanX-A|re-structuring_of_the_cell_wall|2|VANCOMYCIN|GLYCOPEPTIDE|D-Ala-D-Ala_dipeptidase_VanX-A",
+      "sequence_sha256": "f745dd77779192e2fa0799ec955f885d631a16cd5a563093305af7f16cf04101"
+    },
+    {
+      "protein_id": "ref22",
+      "gene": "aac(6')-Ie",
+      "expected_model": "NF000507.1",
+      "source_header": "WP_001028144.1|1|2|aac(6')-Ie|aac(6')-Ie|acetyltransferase|2|AMIKACIN/GENTAMICIN/KANAMYCIN/TOBRAMYCIN|AMINOGLYCOSIDE|bifunctional_aminoglycoside_N-acetyltransferase_AAC(6')-Ie/aminoglycoside_O-phosphotransferase_APH(2'')-Ia",
+      "sequence_sha256": "7131ad0b4d195c5f6e77bd99d9a289741f790a406cc24fe33dafef74c2b42c01"
+    },
+    {
+      "protein_id": "ref23",
+      "gene": "dfrS1",
+      "expected_model": null,
+      "source_header": "WP_000175735.1|1|1|dfrS1|dfrC|insensitivity|2|TRIMETHOPRIM|TRIMETHOPRIM|trimethoprim-resistant_dihydrofolate_reductase_DfrS1",
+      "sequence_sha256": "8b6e21f5356aca5858253f5ffa7fbcf1a18c0c87893c73d489f3c40c9c1ec0b3"
+    },
+    {
+      "protein_id": "ref24",
+      "gene": "erm(T)",
+      "expected_model": null,
+      "source_header": "WP_002345002.1|1|1|erm(T)|erm(T)|target_modification|2|ERYTHROMYCIN/LINCOSAMIDE/STREPTOGRAMIN/TYLOSIN|LINCOSAMIDE/MACROLIDE/STREPTOGRAMIN|23S_rRNA_(adenine(2058)-N(6))-methyltransferase_Erm(T)",
+      "sequence_sha256": "9bdd3d15cfbbe0149e748c1c958fd71ea8643580fd51f905e9825775a1da4aa0"
+    },
+    {
+      "protein_id": "ref25",
+      "gene": "poxtA",
+      "expected_model": null,
+      "source_header": "WP_002415638.1|1|1|poxtA|poxtA|target_protection|2|CHLORAMPHENICOL/FLORFENICOL/LINEZOLID|OXAZOLIDINONE/PHENICOL|ABC-F_type_ribosomal_protection_protein_PoxtA",
+      "sequence_sha256": "fd36112f1f54c1205a12b14f82e8387435c2a01ccba00aad07e8262f04d124c0"
+    },
+    {
+      "protein_id": "ref26",
+      "gene": "gyrA",
+      "expected_model": "PF00521",
+      "native": true,
+      "source_header": "WP_000819084.1|1|1|gyrA|gyrA|mutation|2|||DNA_gyrase_subunit_A_GyrA",
+      "sequence_sha256": "d78d4a033cc887ecf5a2a373290497b943da300a4a459459aeb712c9bfb4fe0d"
+    },
+    {
+      "protein_id": "ref27",
+      "gene": "parC",
+      "expected_model": "PF00521",
+      "native": true,
+      "source_header": "WP_001289586.1|1|1|parC|parC|mutation|2|||DNA_topoisomerase_IV_subunit_A_ParC",
+      "sequence_sha256": "299314f64b260d1ddb7c6993b01ff2438842ddc40944d7236211f01378429033"
+    },
+    {
+      "protein_id": "ref28",
+      "gene": "rpoB",
+      "expected_model": "PF04563",
+      "native": true,
+      "source_header": "WP_000918664.1|1|1|rpoB|rpoB|mutation|2|||DNA-directed_RNA_polymerase_subunit_beta_RpoB",
+      "sequence_sha256": "8f19e51f35e7f836e9c0537892602bd23485736c080d5513bc3c5bb975fd0762"
+    },
+    {
+      "protein_id": "ref29",
+      "gene": "dfrB_native",
+      "expected_model": "PF00186",
+      "native": true,
+      "source_header": "WP_000175752.1|1|1|dfrB|dfrB|mutation|2|||dihydrofolate_reductase_DfrB",
+      "sequence_sha256": "6071774588b1ba37ccd6a59947364336f57dbe1738a50f2762b99b2d91b91c93"
+    },
+    {
+      "protein_id": "ref30",
+      "gene": "rplC",
+      "expected_model": "PF00297",
+      "native": true,
+      "source_header": "WP_000160212.1|1|1|rplC|rplC|mutation|2|||50S_ribosomal_protein_L3",
+      "sequence_sha256": "f77b7cb45ab04456f9938d3170c7318ec8eabed9543e39be69774bf1d673cef6"
+    }
+  ]
+}

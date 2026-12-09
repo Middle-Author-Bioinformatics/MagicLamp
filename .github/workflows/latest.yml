@@ -29,8 +29,13 @@ jobs:
           python -m build
           python -m venv "$RUNNER_TEMP/magiclamp-installed"
           "$RUNNER_TEMP/magiclamp-installed/bin/python" -m pip install "$(pwd)/$(ls dist/*.whl)[plots]"
+          mkdir -p "$RUNNER_TEMP/amr-input"
+          cp tests/fixtures/amr_reference_controls.faa "$RUNNER_TEMP/amr-input/controls.faa"
           cd "$RUNNER_TEMP"
           unset PYTHONPATH
           "$RUNNER_TEMP/magiclamp-installed/bin/python" -m pip check
           "$RUNNER_TEMP/magiclamp-installed/bin/magiclamp" doctor --smoke-test --plots
           "$RUNNER_TEMP/magiclamp-installed/bin/MagicLamp.py" --version
+          "$RUNNER_TEMP/magiclamp-installed/bin/magiclamp" AMRGenie \
+            -bin_dir "$RUNNER_TEMP/amr-input" -bin_ext faa --orfs \
+            -out "$RUNNER_TEMP/amr-output"

@@ -1,0 +1,286 @@
+{
+  "retrieved_utc": "2026-12-09T16:18:30.915133+00:00",
+  "ncbi_db_versions": [
+    "2026-10-29.1"
+  ],
+  "ncbi_archive_sha256": "b70e0ae662b6c551bff05a05aece5a17b165a9ae45192366dd633651586f0169",
+  "ncbi_metadata_sha256": "14a329c1cbcdbbc2ea255af739243561242bf1e0be28cb938a1f218df25bce09",
+  "profiles": [
+    {
+      "model": "NF000409.1",
+      "accession": "NF000409.1",
+      "sha256": "3456797bc20ddfd4cb849ddaf91540ab6ece97985561b32e831d1e6330410361",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF000407.1",
+      "accession": "NF000407.1",
+      "sha256": "cc7a5d7ff68defbac8a02f27ae2acecc9e5ff9f43b0d63ec5223cdd1669bd4f5",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF033139.1",
+      "accession": "NF033139.1",
+      "sha256": "032305afd55d027963043a14732ddbab0d227c7136d6180b1d5780eec0173673",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF033140.0",
+      "accession": "NF033140.0",
+      "sha256": "c12b0db57a4ab6457e254d814278087e78f4b2485e2f9bea60844a77ff9013ff",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF012222.1",
+      "accession": "NF012222.1",
+      "sha256": "b7f190202f69152c509130c3dad74e56d517a7f969087d6193d71ad482fed9bd",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF012220.1",
+      "accession": "NF012220.1",
+      "sha256": "f09b4f1013b33323f617f6a6eeb407853e548332b1676524d92020102a0866c4",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF012219.1",
+      "accession": "NF012219.1",
+      "sha256": "e3475243065cbc580ca034942079c12149506ade50a20291a693da56da8ba877",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF000168.2",
+      "accession": "NF000168.2",
+      "sha256": "12414c60d2234504336e6a1dd4b1a0a8dcef7eaf2fa6a5b37bbe1e27ce227e0c",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF000256.1",
+      "accession": "NF000256.1",
+      "sha256": "a768087ee217038629aab0207f76c3933da2b964d29cb551605202634db3eaaa",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF012175.1",
+      "accession": "NF012175.1",
+      "sha256": "ff0401c4c7253832b74037137d36db4707471b68f11c1cd9b8f15b80ec4220c5",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF012183.0",
+      "accession": "NF012183.0",
+      "sha256": "f4e6d1e0b246147fd1a78e8360f2d25ddee7cb255bb31ecb59b055e62dd8888c",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF012185.0",
+      "accession": "NF012185.0",
+      "sha256": "490b56a0d00b0ef2d4bd847fb0823db227ac33439e90617c3c9227e23ca57960",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF033148.1",
+      "accession": "NF033148.1",
+      "sha256": "875e65c02dc72208865f35c3c29f7ccd9514d2fea76402f40c4b6f00ed0efe95",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF012155.1",
+      "accession": "NF012155.1",
+      "sha256": "0c622b9aac462c537de21aedf7a5a439b661168b31cb9218772f909211c3b842",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF000507.1",
+      "accession": "NF000507.1",
+      "sha256": "239f21c5557abf35a51dfd2fbf6ebf0c9d3f51a79c8093eb2856c24c77a5d9c4",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF000508.1",
+      "accession": "NF000508.1",
+      "sha256": "41701fc2ae00c7a2dffd500242930cd7775b69cd80aacca0cd865072bb08ead5",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF000236.1",
+      "accession": "NF000236.1",
+      "sha256": "e3e0344f5cb737d6b3ba8dbee1e80c2f1f912addca15efa0645af0f24ffb0eef",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF000235.3",
+      "accession": "NF000235.3",
+      "sha256": "6d30961c09f7c20243dfc013529bfac105248335aec117f352b0392c2d09ab3c",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF000170.2",
+      "accession": "NF000170.2",
+      "sha256": "9833f382a44ee13881cc077eef5465cb0b06adf947845f7eb678c056851e304c",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF000332.1",
+      "accession": "NF000332.1",
+      "sha256": "905a19a2511ba64187c15bafa4ac30a8a5471ff87efc843f3b019dc7a5857357",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF000143.1",
+      "accession": "NF000143.1",
+      "sha256": "9cdabfbe2cd5e85b684a7d61df8650cc6dd4871335a15ea799c479d93960f861",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF000424.4",
+      "accession": "NF000424.4",
+      "sha256": "29b740a82251ec8d7d0f5191264d3711624b943580cab0c2eb38f9161ae112f3",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF000514.1",
+      "accession": "NF000514.1",
+      "sha256": "2366123618529d2ad2e7b23d18babba3f70aca48367801eacc789042402bb691",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF012217.1",
+      "accession": "NF012217.1",
+      "sha256": "1a21f5b271b6878c20ec66e7f6318cbc44d751339ee84b18092429b216c0aceb",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF000492.1",
+      "accession": "NF000492.1",
+      "sha256": "86a11176c9a7aeee33cf7c78113cd6956b82980682a9bea50890014f67b31565",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF000371.1",
+      "accession": "NF000371.1",
+      "sha256": "ccf9e45a8efdf9ddd2ecb2330e16c70a97cc5bc32ba4156e7e03c10aa76b6819",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF033115.1",
+      "accession": "NF033115.1",
+      "sha256": "ae8062a36b8928c0a01fb49cd71d8577e1074122bca7b430203e8c615c3fb937",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "PF00905",
+      "accession": "PF00905.29",
+      "sha256": "e81629494bcaab5d2b15a763569e86e53becc17ba698bfee37ebeaf09ab286db",
+      "source_url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF00905/?annotation=hmm"
+    },
+    {
+      "model": "PF00144",
+      "accession": "PF00144.31",
+      "sha256": "015d0e88d035c3aa98de6f328890ce2b6ff5c8b248b5c207b88da96183264659",
+      "source_url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF00144/?annotation=hmm"
+    },
+    {
+      "model": "PF00521",
+      "accession": "PF00521.28",
+      "sha256": "1ed1b7aaea850daaa4e5f4fabfffc69f3b10846ec394e586754bdc47a9862754",
+      "source_url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF00521/?annotation=hmm"
+    },
+    {
+      "model": "PF00398",
+      "accession": "PF00398.27",
+      "sha256": "2c4e9a9984dabea16e61f2519c79335f57dbff18be205289ede56e96b1ef652f",
+      "source_url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF00398/?annotation=hmm"
+    },
+    {
+      "model": "PF00005",
+      "accession": "PF00005.34",
+      "sha256": "f320dac77161f18ed6019f0b26b8b742c3ddb012e59c091e3ea2b626e771ad03",
+      "source_url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF00005/?annotation=hmm"
+    },
+    {
+      "model": "PF07690",
+      "accession": "PF07690.23",
+      "sha256": "b96ab4a3817ef00ca245b5f8b06fae08185c4bf9b84d373bdbb1daafa983d2dd",
+      "source_url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF07690/?annotation=hmm"
+    },
+    {
+      "model": "PF00009",
+      "accession": "PF00009.34",
+      "sha256": "4609b8d1c70f963fb147a5e01e8c9edb0a9a7fb6ca0da78c51199a20007a2106",
+      "source_url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF00009/?annotation=hmm"
+    },
+    {
+      "model": "PF00583",
+      "accession": "PF00583.33",
+      "sha256": "90f8772432d9246e6939326224bab79af9e7656691d990f6f2af2395f34f4aa9",
+      "source_url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF00583/?annotation=hmm"
+    },
+    {
+      "model": "PF01636",
+      "accession": "PF01636.30",
+      "sha256": "c8d1f7f7489bdeb86fb1cfe263817888a09715a034606766343c7fdc95449610",
+      "source_url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF01636/?annotation=hmm"
+    },
+    {
+      "model": "PF00186",
+      "accession": "PF00186.26",
+      "sha256": "9d87983eec480bb2408d1c6c3f2e3ee657e0ae8a0d31e608e4fec6ee7a038d84",
+      "source_url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF00186/?annotation=hmm"
+    },
+    {
+      "model": "PF04563",
+      "accession": "PF04563.21",
+      "sha256": "304fad50804d310e4b15ffb3d1bbd3df9929facd85ae35cb9d6f66c8e92046c8",
+      "source_url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF04563/?annotation=hmm"
+    },
+    {
+      "model": "PF04055",
+      "accession": "PF04055.28",
+      "sha256": "a390abf9a2f067ddbf2772480f90fd1bcd3209ace8166202240e1dbe8569a572",
+      "source_url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF04055/?annotation=hmm"
+    },
+    {
+      "model": "PF00297",
+      "accession": "PF00297.30",
+      "sha256": "c2e1c92c2b9f4d8549b93ec80a0eb19a64d5429c3a6ab6d927fbcefea2297df0",
+      "source_url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF00297/?annotation=hmm"
+    },
+    {
+      "model": "PF00573",
+      "accession": "PF00573.28",
+      "sha256": "197ec0c308f1f9a5c4d0ca8a63783097655a72db414cebab0fc0793f36bcc852",
+      "source_url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF00573/?annotation=hmm"
+    },
+    {
+      "model": "PF07478",
+      "accession": "PF07478.19",
+      "sha256": "1eb1c467b56b585f26241e36bf25f6b20fed71ab1e89867dbd13fd3545b60c95",
+      "source_url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF07478/?annotation=hmm"
+    },
+    {
+      "model": "PF00072",
+      "accession": "PF00072.31",
+      "sha256": "26dc093e60cab7264cbd481a71a58c0df221e859c89be71d4ded23e68d8bff7a",
+      "source_url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF00072/?annotation=hmm"
+    },
+    {
+      "model": "PF02518",
+      "accession": "PF02518.33",
+      "sha256": "d44a6551c0d8b3a70d8515a754db747790cb0f60e8a6053f19b8dbd649d4b693",
+      "source_url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF02518/?annotation=hmm"
+    },
+    {
+      "model": "PF00614",
+      "accession": "PF00614.30",
+      "sha256": "2877d8160284476beb3f100dd43e4c2df4eac129998aa765b8faf96223a2bc2b",
+      "source_url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF00614/?annotation=hmm"
+    },
+    {
+      "model": "PF03706",
+      "accession": "PF03706.20",
+      "sha256": "ded3fdd07a102797d78086197f6a4f07d3c48e985d2cb66b17196f75085d5e98",
+      "source_url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF03706/?annotation=hmm"
+    }
+  ]
+}

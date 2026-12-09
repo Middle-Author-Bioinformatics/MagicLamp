@@ -184,7 +184,14 @@ def table(path, fields, rows, delimiter="\t"):
 
 
 def write_outputs(out, name, models, samples, rows, domains, clusters, references, args, motifs):
-    table(out / "summary.csv", COMMON, rows, ",")
+    fields = COMMON
+    effective = resolve_name(args.genie) if name == "OmniGenie" else name
+    if effective == "AMRGenie":
+        from . import amr
+        amr.annotate_rows(rows, models)
+        fields = COMMON + amr.AMR_FIELDS
+        amr.write_reports(out, models, samples, rows, table)
+    table(out / "summary.csv", fields, rows, ",")
     table(out / "domains.tsv", DOMAIN, domains)
     table(out / "samples.tsv", ["sample", "protein_count", "proteins_with_hit", "domain_hits", "status"], samples)
     table(out / "clusters.tsv", ["sample", "cluster_id", "contig", "start", "end", "protein_count", "proteins"], clusters)
@@ -264,7 +271,9 @@ def run(name, args):
     models, library = load_models(effective, args.hmm_dir, evalue, getattr(args, "cutoff", "auto"))
     if args.cat != "ALL":
         selected = [m for m in models if m.policy != "classifier" and
-                    (m.category == args.cat or m.properties.get("reaction") == args.cat)]
+                    (m.category == args.cat or m.properties.get("reaction") == args.cat or
+                     (effective == "AMRGenie" and (args.cat in m.properties.get("drug_classes", []) or
+                                                  args.cat in m.properties.get("antibiotics", []))))]
         if not selected:
             raise ValueError("Unknown/empty category {!r}".format(args.cat))
         models = selected + [m for m in models if m.policy == "classifier"]
@@ -302,6 +311,12 @@ def run(name, args):
                 "python": sys.version, "tools": {}, "python_packages": {},
                 "models": [m.provenance() for m in models], "samples": [], "commands": [],
                 "references": [{"path": str(p), "sha256": checksum(p)} for p in references]}
+    if effective == "AMRGenie":
+        manifest["amr_panel"] = {
+            "sha256": checksum(Path(__file__).parent / "manifests/AMRGenie_panel.json"),
+            "variants_assessed": False, "rrna_assessed": False, "phenotype_predicted": False,
+            "category_summary_counts": "raw distinct proteins, unaffected by --norm",
+        }
     def save_manifest():
         payload = json.dumps(manifest, indent=2) + "\n"
         (out / "run.json").write_text(payload)
@@ -333,6 +348,9 @@ def run(name, args):
                     "strand": p.strand, "gene_order": p.order} for k, p in lookup.items()])
             domains = search(models, paths, fasta, raw, tag, args.t, lookup, manifest) if lookup else []
             hits = collapse(domains)
+            if effective == "AMRGenie":
+                from .amr import resolve_parents
+                hits = resolve_parents(hits)
             clusters = context.assign_clusters(hits, lookup, cluster_enabled, args.d)
             context.annotate(effective, hits, lookup, cluster_enabled)
             if effective == "ATPGenie" and lookup:

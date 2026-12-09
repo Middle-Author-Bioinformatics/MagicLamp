@@ -19,6 +19,7 @@ GENIES = {
     "MotiliGenie": ("motility", "motility_hmms", "Motility, chemotaxis, and pili profiles"),
     "RiboGenie": ("ribo", "ribo_hmms", "Ribosomal and translation profiles"),
     "ResistiGenie": ("resist", "resist_hmms", "Resistance/stress-associated profile evidence"),
+    "AMRGenie": ("amr", "amr_hmms", "S. aureus AMR families, broad context domains, and categorized CSV reports"),
     "SporeGenie": ("spore", "spore_hmms", "Sporulation-associated profiles"),
     "GasGenie": ("gas", "gas_hmms", "Gas-vesicle profiles"),
     "PlasticGenie": ("plastics", "plastic_hmms", "Plastic/pollutant-associated profiles"),

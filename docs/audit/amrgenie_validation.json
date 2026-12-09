@@ -1,0 +1,27 @@
+{
+  "suite_version": "4.1.0",
+  "python": "3.12.16",
+  "profiles": 46,
+  "curated_amr_profiles": 27,
+  "broad_pfam_profiles": 19,
+  "panel_targets": 41,
+  "ncbi_db_version": "2026-10-29.1",
+  "panel_sha256": "bdba42e622f96ea597b1e2f3831f1ababf124b99fff4c708dd2e283c47db3e55",
+  "reference_controls": 30,
+  "tests": {
+    "command": "python -m unittest discover -s tests -v",
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0
+  },
+  "checks": [
+    "All 990 suite profiles validated",
+    "HMMER 3.4, Prodigal 2.6.3, BLAST+ 2.17.0",
+    "All maintained commands exercised with protein and GenBank inputs",
+    "Wheel and source distribution built; all 46 AMR profiles and panel packaged",
+    "Installed wheel validated and ran AMRGenie outside source checkout",
+    "Expected reference-family hits; native and unresolved references produce no acquired-family calls",
+    "Parent/sibling behavior; split/same-protein components; normalized vs raw summaries; category filters; zero samples"
+  ],
+  "biological_scope": "Software and public-reference checks only; no phenotypic AST validation or variant/rRNA analysis"
+}

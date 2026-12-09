@@ -1,0 +1,1003 @@
+{
+  "panel": "S. aureus AMR classifier targets",
+  "source": "User-provided staph_aureus_amr_targets(1).html",
+  "targets": [
+    {
+      "target": "mecA",
+      "drug_classes": [
+        "beta_lactam"
+      ],
+      "antibiotics": [
+        "methicillin",
+        "oxacillin"
+      ],
+      "feature_type": "acquired",
+      "mechanism": "target replacement",
+      "interpretation": "Curated PBP2a family evidence; no susceptibility prediction."
+    },
+    {
+      "target": "mecC",
+      "drug_classes": [
+        "beta_lactam"
+      ],
+      "antibiotics": [
+        "methicillin",
+        "oxacillin"
+      ],
+      "feature_type": "acquired",
+      "mechanism": "target replacement",
+      "interpretation": "Curated PBP2a family evidence; no susceptibility prediction."
+    },
+    {
+      "target": "blaZ",
+      "drug_classes": [
+        "beta_lactam"
+      ],
+      "antibiotics": [
+        "penicillin"
+      ],
+      "feature_type": "acquired",
+      "mechanism": "drug inactivation",
+      "interpretation": "BlaZ family evidence; expression and regulation are not assessed."
+    },
+    {
+      "target": "gyrA",
+      "drug_classes": [
+        "fluoroquinolone"
+      ],
+      "antibiotics": [
+        "ciprofloxacin"
+      ],
+      "feature_type": "mutation",
+      "mechanism": "target alteration",
+      "interpretation": "Shared topoisomerase domain only; identify gene and inspect QRDR substitutions."
+    },
+    {
+      "target": "grlA/parC",
+      "drug_classes": [
+        "fluoroquinolone"
+      ],
+      "antibiotics": [
+        "ciprofloxacin"
+      ],
+      "feature_type": "mutation",
+      "mechanism": "target alteration",
+      "interpretation": "Shared topoisomerase domain only; identify gene and inspect QRDR substitutions."
+    },
+    {
+      "target": "erm(A)",
+      "drug_classes": [
+        "macrolide",
+        "lincosamide"
+      ],
+      "antibiotics": [
+        "erythromycin",
+        "clindamycin"
+      ],
+      "feature_type": "acquired",
+      "mechanism": "rRNA methylation",
+      "interpretation": "Inducible expression and regulatory variation are not assessed."
+    },
+    {
+      "target": "erm(B)",
+      "drug_classes": [
+        "macrolide",
+        "lincosamide"
+      ],
+      "antibiotics": [
+        "erythromycin",
+        "clindamycin"
+      ],
+      "feature_type": "acquired",
+      "mechanism": "rRNA methylation",
+      "interpretation": "Inducible expression and regulatory variation are not assessed."
+    },
+    {
+      "target": "erm(C)",
+      "drug_classes": [
+        "macrolide",
+        "lincosamide"
+      ],
+      "antibiotics": [
+        "erythromycin",
+        "clindamycin"
+      ],
+      "feature_type": "acquired",
+      "mechanism": "rRNA methylation",
+      "interpretation": "Inducible expression and regulatory variation are not assessed."
+    },
+    {
+      "target": "erm(T)",
+      "drug_classes": [
+        "macrolide"
+      ],
+      "antibiotics": [
+        "erythromycin"
+      ],
+      "feature_type": "acquired",
+      "mechanism": "rRNA methylation",
+      "interpretation": "No specific curated HMM in this panel; broad methyltransferase domain cannot identify Erm(T)."
+    },
+    {
+      "target": "msr(A)",
+      "drug_classes": [
+        "macrolide"
+      ],
+      "antibiotics": [
+        "erythromycin"
+      ],
+      "feature_type": "acquired",
+      "mechanism": "ribosomal protection",
+      "interpretation": "Msr group HMM cannot resolve Msr(B); ABC ATPase domain alone is nonspecific."
+    },
+    {
+      "target": "msr(B)",
+      "drug_classes": [
+        "macrolide"
+      ],
+      "antibiotics": [
+        "erythromycin"
+      ],
+      "feature_type": "acquired",
+      "mechanism": "ribosomal protection",
+      "interpretation": "Msr group HMM cannot resolve Msr(B); ABC ATPase domain alone is nonspecific."
+    },
+    {
+      "target": "tet(K)",
+      "drug_classes": [
+        "tetracycline"
+      ],
+      "antibiotics": [
+        "tetracycline"
+      ],
+      "feature_type": "acquired",
+      "mechanism": "efflux",
+      "interpretation": "Prefer specific Tet(K)/Tet(L) models; parent HMM also covers Tet(45)."
+    },
+    {
+      "target": "tet(L)",
+      "drug_classes": [
+        "tetracycline"
+      ],
+      "antibiotics": [
+        "tetracycline"
+      ],
+      "feature_type": "acquired",
+      "mechanism": "efflux",
+      "interpretation": "Prefer specific Tet(K)/Tet(L) models; parent HMM also covers Tet(45)."
+    },
+    {
+      "target": "tet(M)",
+      "drug_classes": [
+        "tetracycline"
+      ],
+      "antibiotics": [
+        "tetracycline"
+      ],
+      "feature_type": "acquired",
+      "mechanism": "ribosomal protection",
+      "interpretation": "Tet(M/W/O/S) group HMM cannot resolve Tet(O) specifically."
+    },
+    {
+      "target": "tet(O)",
+      "drug_classes": [
+        "tetracycline"
+      ],
+      "antibiotics": [
+        "tetracycline"
+      ],
+      "feature_type": "acquired",
+      "mechanism": "ribosomal protection",
+      "interpretation": "Tet(M/W/O/S) group HMM cannot resolve Tet(O) specifically."
+    },
+    {
+      "target": "aac(6')-Ie-aph(2'')-Ia",
+      "drug_classes": [
+        "aminoglycoside"
+      ],
+      "antibiotics": [
+        "gentamicin"
+      ],
+      "feature_type": "acquired",
+      "mechanism": "drug inactivation",
+      "interpretation": "Require both AAC and APH models on the same protein; paired domains are architecture evidence, not proof of an intact functional fusion."
+    },
+    {
+      "target": "lnu(A)",
+      "drug_classes": [
+        "lincosamide"
+      ],
+      "antibiotics": [
+        "clindamycin"
+      ],
+      "feature_type": "acquired",
+      "mechanism": "drug inactivation",
+      "interpretation": "Lnu family evidence; no susceptibility prediction."
+    },
+    {
+      "target": "lnu(B)",
+      "drug_classes": [
+        "lincosamide"
+      ],
+      "antibiotics": [
+        "clindamycin"
+      ],
+      "feature_type": "acquired",
+      "mechanism": "drug inactivation",
+      "interpretation": "Lnu family evidence; no susceptibility prediction."
+    },
+    {
+      "target": "vga(A)",
+      "drug_classes": [
+        "lincosamide"
+      ],
+      "antibiotics": [
+        "clindamycin"
+      ],
+      "feature_type": "acquired",
+      "mechanism": "ribosomal protection",
+      "interpretation": "Vga family HMM cannot distinguish Vga(A) from other Vga proteins."
+    },
+    {
+      "target": "dfrA/dfrS1",
+      "drug_classes": [
+        "trimethoprim"
+      ],
+      "antibiotics": [
+        "trimethoprim"
+      ],
+      "feature_type": "acquired",
+      "mechanism": "target replacement",
+      "interpretation": "Staphylococcal dfrA/dfrS1 is represented as dfrS1 in NCBI under the dfrC node. No specific curated HMM in this panel; do not substitute the unrelated NCBI DfrA family model."
+    },
+    {
+      "target": "dfrG",
+      "drug_classes": [
+        "trimethoprim"
+      ],
+      "antibiotics": [
+        "trimethoprim"
+      ],
+      "feature_type": "acquired",
+      "mechanism": "target replacement",
+      "interpretation": "Group HMMs do not resolve every resistant DHFR allele; native DHFR is separate."
+    },
+    {
+      "target": "dfrK",
+      "drug_classes": [
+        "trimethoprim"
+      ],
+      "antibiotics": [
+        "trimethoprim"
+      ],
+      "feature_type": "acquired",
+      "mechanism": "target replacement",
+      "interpretation": "Group HMMs do not resolve every resistant DHFR allele; native DHFR is separate."
+    },
+    {
+      "target": "dfrB (native S. aureus)",
+      "drug_classes": [
+        "trimethoprim"
+      ],
+      "antibiotics": [
+        "trimethoprim"
+      ],
+      "feature_type": "mutation",
+      "mechanism": "target alteration",
+      "interpretation": "Native staphylococcal DHFR needs allele analysis; do not confuse with the unrelated short acquired DfrB family."
+    },
+    {
+      "target": "rpoB",
+      "drug_classes": [
+        "rifamycin"
+      ],
+      "antibiotics": [
+        "rifampicin"
+      ],
+      "feature_type": "mutation",
+      "mechanism": "target alteration",
+      "interpretation": "RNA polymerase domain presence is not resistance; inspect resistance-associated substitutions."
+    },
+    {
+      "target": "cfr",
+      "drug_classes": [
+        "oxazolidinone"
+      ],
+      "antibiotics": [
+        "linezolid"
+      ],
+      "feature_type": "acquired",
+      "mechanism": "rRNA methylation",
+      "interpretation": "Cfr family model; exact allele and phenotype need further analysis."
+    },
+    {
+      "target": "optrA",
+      "drug_classes": [
+        "oxazolidinone"
+      ],
+      "antibiotics": [
+        "linezolid"
+      ],
+      "feature_type": "acquired",
+      "mechanism": "ribosomal protection",
+      "interpretation": "OptrA has a curated model; no PoxtA-specific HMM in this panel. ABC ATPase hits cannot identify PoxtA."
+    },
+    {
+      "target": "poxtA",
+      "drug_classes": [
+        "oxazolidinone"
+      ],
+      "antibiotics": [
+        "linezolid"
+      ],
+      "feature_type": "acquired",
+      "mechanism": "ribosomal protection",
+      "interpretation": "OptrA has a curated model; no PoxtA-specific HMM in this panel. ABC ATPase hits cannot identify PoxtA."
+    },
+    {
+      "target": "23S rRNA",
+      "drug_classes": [
+        "oxazolidinone"
+      ],
+      "antibiotics": [
+        "linezolid"
+      ],
+      "feature_type": "nucleotide",
+      "mechanism": "target alteration",
+      "interpretation": "Not a protein; requires nucleotide variant analysis and rRNA copy fractions. Not searched here."
+    },
+    {
+      "target": "rplC",
+      "drug_classes": [
+        "oxazolidinone"
+      ],
+      "antibiotics": [
+        "linezolid"
+      ],
+      "feature_type": "mutation",
+      "mechanism": "target alteration",
+      "interpretation": "L3/L4 domain presence is not resistance; inspect substitutions."
+    },
+    {
+      "target": "rplD",
+      "drug_classes": [
+        "oxazolidinone"
+      ],
+      "antibiotics": [
+        "linezolid"
+      ],
+      "feature_type": "mutation",
+      "mechanism": "target alteration",
+      "interpretation": "L3/L4 domain presence is not resistance; inspect substitutions."
+    },
+    {
+      "target": "vanA",
+      "drug_classes": [
+        "glycopeptide"
+      ],
+      "antibiotics": [
+        "vancomycin"
+      ],
+      "feature_type": "acquired",
+      "mechanism": "target replacement pathway",
+      "interpretation": "Inspect VanHAX components and genomic neighborhood; isolated components do not establish a functional operon."
+    },
+    {
+      "target": "vanH",
+      "drug_classes": [
+        "glycopeptide"
+      ],
+      "antibiotics": [
+        "vancomycin"
+      ],
+      "feature_type": "acquired",
+      "mechanism": "target replacement pathway",
+      "interpretation": "Inspect VanHAX components and genomic neighborhood; isolated components do not establish a functional operon."
+    },
+    {
+      "target": "vanX",
+      "drug_classes": [
+        "glycopeptide"
+      ],
+      "antibiotics": [
+        "vancomycin"
+      ],
+      "feature_type": "acquired",
+      "mechanism": "target replacement pathway",
+      "interpretation": "Inspect VanHAX components and genomic neighborhood; isolated components do not establish a functional operon."
+    },
+    {
+      "target": "walK",
+      "drug_classes": [
+        "glycopeptide",
+        "lipopeptide"
+      ],
+      "antibiotics": [
+        "vancomycin",
+        "daptomycin"
+      ],
+      "feature_type": "mutation",
+      "mechanism": "cell envelope regulation",
+      "interpretation": "Shared regulator/kinase domains cannot identify WalKR or resistance; inspect gene-specific variants and other mechanisms."
+    },
+    {
+      "target": "walR",
+      "drug_classes": [
+        "glycopeptide",
+        "lipopeptide"
+      ],
+      "antibiotics": [
+        "vancomycin",
+        "daptomycin"
+      ],
+      "feature_type": "mutation",
+      "mechanism": "cell envelope regulation",
+      "interpretation": "Shared regulator/kinase domains cannot identify WalKR or resistance; inspect gene-specific variants and other mechanisms."
+    },
+    {
+      "target": "vraS",
+      "drug_classes": [
+        "glycopeptide"
+      ],
+      "antibiotics": [
+        "vancomycin"
+      ],
+      "feature_type": "mutation",
+      "mechanism": "cell envelope regulation",
+      "interpretation": "Shared regulator/kinase domains cannot identify these specific systems; VISA is multifactorial."
+    },
+    {
+      "target": "vraR",
+      "drug_classes": [
+        "glycopeptide"
+      ],
+      "antibiotics": [
+        "vancomycin"
+      ],
+      "feature_type": "mutation",
+      "mechanism": "cell envelope regulation",
+      "interpretation": "Shared regulator/kinase domains cannot identify these specific systems; VISA is multifactorial."
+    },
+    {
+      "target": "graR",
+      "drug_classes": [
+        "glycopeptide"
+      ],
+      "antibiotics": [
+        "vancomycin"
+      ],
+      "feature_type": "mutation",
+      "mechanism": "cell envelope regulation",
+      "interpretation": "Shared regulator/kinase domains cannot identify these specific systems; VISA is multifactorial."
+    },
+    {
+      "target": "graS",
+      "drug_classes": [
+        "glycopeptide"
+      ],
+      "antibiotics": [
+        "vancomycin"
+      ],
+      "feature_type": "mutation",
+      "mechanism": "cell envelope regulation",
+      "interpretation": "Shared regulator/kinase domains cannot identify these specific systems; VISA is multifactorial."
+    },
+    {
+      "target": "mprF",
+      "drug_classes": [
+        "lipopeptide"
+      ],
+      "antibiotics": [
+        "daptomycin"
+      ],
+      "feature_type": "mutation",
+      "mechanism": "membrane modification",
+      "interpretation": "MprF-associated synthase domain; native gene presence is not daptomycin resistance."
+    },
+    {
+      "target": "cls2",
+      "drug_classes": [
+        "lipopeptide"
+      ],
+      "antibiotics": [
+        "daptomycin"
+      ],
+      "feature_type": "mutation",
+      "mechanism": "membrane modification",
+      "interpretation": "Shared phospholipase D domain cannot identify Cls2 specifically; inspect gene-specific variants."
+    }
+  ],
+  "models": [
+    {
+      "id": "NF000409.1",
+      "targets": [
+        "mecA"
+      ],
+      "specific_targets": [
+        "mecA"
+      ],
+      "parent_models": [],
+      "note": ""
+    },
+    {
+      "id": "NF000407.1",
+      "targets": [
+        "mecC"
+      ],
+      "specific_targets": [
+        "mecC"
+      ],
+      "parent_models": [],
+      "note": ""
+    },
+    {
+      "id": "NF033139.1",
+      "targets": [
+        "blaZ"
+      ],
+      "specific_targets": [
+        "blaZ"
+      ],
+      "parent_models": [],
+      "note": ""
+    },
+    {
+      "id": "NF033140.0",
+      "targets": [
+        "blaZ"
+      ],
+      "specific_targets": [
+        "blaZ"
+      ],
+      "parent_models": [],
+      "note": ""
+    },
+    {
+      "id": "NF012222.1",
+      "targets": [
+        "erm(A)"
+      ],
+      "specific_targets": [
+        "erm(A)"
+      ],
+      "parent_models": [],
+      "note": ""
+    },
+    {
+      "id": "NF012220.1",
+      "targets": [
+        "erm(B)"
+      ],
+      "specific_targets": [
+        "erm(B)"
+      ],
+      "parent_models": [],
+      "note": ""
+    },
+    {
+      "id": "NF012219.1",
+      "targets": [
+        "erm(C)"
+      ],
+      "specific_targets": [
+        "erm(C)"
+      ],
+      "parent_models": [],
+      "note": ""
+    },
+    {
+      "id": "NF000168.2",
+      "targets": [
+        "msr(A)",
+        "msr(B)"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "Msr group only; do not label Msr(B) from this hit."
+    },
+    {
+      "id": "NF000256.1",
+      "targets": [
+        "msr(A)"
+      ],
+      "specific_targets": [
+        "msr(A)"
+      ],
+      "parent_models": [
+        "NF000168.2"
+      ],
+      "note": ""
+    },
+    {
+      "id": "NF012175.1",
+      "targets": [
+        "tet(K)",
+        "tet(L)"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "Tet(L/K/45) group; cannot assign K or L specifically."
+    },
+    {
+      "id": "NF012183.0",
+      "targets": [
+        "tet(K)"
+      ],
+      "specific_targets": [
+        "tet(K)"
+      ],
+      "parent_models": [
+        "NF012175.1"
+      ],
+      "note": ""
+    },
+    {
+      "id": "NF012185.0",
+      "targets": [
+        "tet(L)"
+      ],
+      "specific_targets": [
+        "tet(L)"
+      ],
+      "parent_models": [
+        "NF012175.1"
+      ],
+      "note": ""
+    },
+    {
+      "id": "NF033148.1",
+      "targets": [
+        "tet(M)",
+        "tet(O)"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "Tet(M/W/O/S) group; cannot assign Tet(O) specifically."
+    },
+    {
+      "id": "NF012155.1",
+      "targets": [
+        "tet(M)"
+      ],
+      "specific_targets": [
+        "tet(M)"
+      ],
+      "parent_models": [
+        "NF033148.1"
+      ],
+      "note": ""
+    },
+    {
+      "id": "NF000507.1",
+      "targets": [
+        "aac(6')-Ie-aph(2'')-Ia"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "AAC(6')-Ie component only.",
+      "component": "AAC"
+    },
+    {
+      "id": "NF000508.1",
+      "targets": [
+        "aac(6')-Ie-aph(2'')-Ia"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "APH(2'')-Ia component only.",
+      "component": "APH"
+    },
+    {
+      "id": "NF000236.1",
+      "targets": [
+        "lnu(A)"
+      ],
+      "specific_targets": [
+        "lnu(A)"
+      ],
+      "parent_models": [],
+      "note": ""
+    },
+    {
+      "id": "NF000235.3",
+      "targets": [
+        "lnu(B)"
+      ],
+      "specific_targets": [
+        "lnu(B)"
+      ],
+      "parent_models": [],
+      "note": ""
+    },
+    {
+      "id": "NF000170.2",
+      "targets": [
+        "vga(A)"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "Vga family only; cannot assign Vga(A) specifically."
+    },
+    {
+      "id": "NF000332.1",
+      "targets": [
+        "dfrG",
+        "dfrK"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "DfrD/G/K group; cannot assign DfrK specifically."
+    },
+    {
+      "id": "NF000143.1",
+      "targets": [
+        "dfrG"
+      ],
+      "specific_targets": [
+        "dfrG"
+      ],
+      "parent_models": [
+        "NF000332.1"
+      ],
+      "note": ""
+    },
+    {
+      "id": "NF000424.4",
+      "targets": [
+        "cfr"
+      ],
+      "specific_targets": [
+        "cfr"
+      ],
+      "parent_models": [],
+      "note": "Cfr family; not an exact allele assignment."
+    },
+    {
+      "id": "NF000514.1",
+      "targets": [
+        "optrA"
+      ],
+      "specific_targets": [
+        "optrA"
+      ],
+      "parent_models": [],
+      "note": ""
+    },
+    {
+      "id": "NF012217.1",
+      "targets": [
+        "vanA"
+      ],
+      "specific_targets": [
+        "vanA"
+      ],
+      "parent_models": [],
+      "note": ""
+    },
+    {
+      "id": "NF000492.1",
+      "targets": [
+        "vanH"
+      ],
+      "specific_targets": [
+        "vanH"
+      ],
+      "parent_models": [],
+      "note": "VanH family; VanA-type operon association not established."
+    },
+    {
+      "id": "NF000371.1",
+      "targets": [
+        "vanH"
+      ],
+      "specific_targets": [
+        "vanH"
+      ],
+      "parent_models": [
+        "NF000492.1"
+      ],
+      "note": "VanH-A/VanH-Pt family; inspect genomic association."
+    },
+    {
+      "id": "NF033115.1",
+      "targets": [
+        "vanX"
+      ],
+      "specific_targets": [
+        "vanX"
+      ],
+      "parent_models": [],
+      "note": ""
+    },
+    {
+      "id": "PF00905",
+      "targets": [
+        "mecA",
+        "mecC"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "Broad domain only; candidate associations are not gene identifications or resistance calls."
+    },
+    {
+      "id": "PF00144",
+      "targets": [
+        "blaZ"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "Broad domain only; candidate associations are not gene identifications or resistance calls."
+    },
+    {
+      "id": "PF00521",
+      "targets": [
+        "gyrA",
+        "grlA/parC"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "Broad domain only; candidate associations are not gene identifications or resistance calls."
+    },
+    {
+      "id": "PF00398",
+      "targets": [
+        "erm(A)",
+        "erm(B)",
+        "erm(C)",
+        "erm(T)"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "Broad domain only; candidate associations are not gene identifications or resistance calls."
+    },
+    {
+      "id": "PF00005",
+      "targets": [
+        "msr(A)",
+        "msr(B)",
+        "vga(A)",
+        "optrA",
+        "poxtA"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "Broad domain only; candidate associations are not gene identifications or resistance calls."
+    },
+    {
+      "id": "PF07690",
+      "targets": [
+        "tet(K)",
+        "tet(L)"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "Broad domain only; candidate associations are not gene identifications or resistance calls."
+    },
+    {
+      "id": "PF00009",
+      "targets": [
+        "tet(M)",
+        "tet(O)"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "Broad domain only; candidate associations are not gene identifications or resistance calls."
+    },
+    {
+      "id": "PF00583",
+      "targets": [
+        "aac(6')-Ie-aph(2'')-Ia"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "Broad domain only; candidate associations are not gene identifications or resistance calls."
+    },
+    {
+      "id": "PF01636",
+      "targets": [
+        "aac(6')-Ie-aph(2'')-Ia"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "Broad domain only; candidate associations are not gene identifications or resistance calls."
+    },
+    {
+      "id": "PF00186",
+      "targets": [
+        "dfrA/dfrS1",
+        "dfrG",
+        "dfrK",
+        "dfrB (native S. aureus)"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "Broad domain only; candidate associations are not gene identifications or resistance calls."
+    },
+    {
+      "id": "PF04563",
+      "targets": [
+        "rpoB"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "Broad domain only; candidate associations are not gene identifications or resistance calls."
+    },
+    {
+      "id": "PF04055",
+      "targets": [
+        "cfr"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "Broad domain only; candidate associations are not gene identifications or resistance calls."
+    },
+    {
+      "id": "PF00297",
+      "targets": [
+        "rplC"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "Broad domain only; candidate associations are not gene identifications or resistance calls."
+    },
+    {
+      "id": "PF00573",
+      "targets": [
+        "rplD"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "Broad domain only; candidate associations are not gene identifications or resistance calls."
+    },
+    {
+      "id": "PF07478",
+      "targets": [
+        "vanA"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "Broad domain only; candidate associations are not gene identifications or resistance calls."
+    },
+    {
+      "id": "PF00072",
+      "targets": [
+        "walR",
+        "vraR",
+        "graR"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "Broad domain only; candidate associations are not gene identifications or resistance calls."
+    },
+    {
+      "id": "PF02518",
+      "targets": [
+        "walK",
+        "vraS",
+        "graS"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "Broad domain only; candidate associations are not gene identifications or resistance calls."
+    },
+    {
+      "id": "PF00614",
+      "targets": [
+        "cls2"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "Broad domain only; candidate associations are not gene identifications or resistance calls."
+    },
+    {
+      "id": "PF03706",
+      "targets": [
+        "mprF"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "Broad domain only; candidate associations are not gene identifications or resistance calls."
+    }
+  ],
+  "source_sha256": "fe347e05dcb21e2e9b1761b190ab67cdfeb8e83242921fd8b451f536c2f7f735"
+}
