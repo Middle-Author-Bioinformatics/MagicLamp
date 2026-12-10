@@ -51,6 +51,13 @@ The optional override is `-hmm_dir` or `amr_hmms`; profiles must match the
 versioned manifest. `--makeplots`, `--norm`, and other shared options work as for
 the other genies.
 
+Live progress is enabled by default, showing percent of samples completed,
+sample counts, elapsed time, approximate ETA, current stage, and filename.
+ETA starts after the first sample completes; mixed sample sizes can change the
+estimate. The stage and elapsed time refresh during external searches. Use
+`--no-progress` to suppress this display. See the main README for log behavior
+and the sample-based estimate's limits.
+
 ## Coverage
 
 | Requested markers | Curated HMM coverage | Interpretation |
