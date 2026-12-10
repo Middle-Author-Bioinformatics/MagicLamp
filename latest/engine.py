@@ -16,6 +16,7 @@ from . import __version__
 from . import context, io
 from .models import load_models, checksum, combined_profiles
 from .registry import ROOT, GENIES, resolve_name
+from .progress import Progress
 
 
 def make_parser(name):
@@ -37,6 +38,7 @@ def make_parser(name):
     p.add_argument("-cat", default="ALL", help="Restrict to a category (ALL by default)")
     p.add_argument("--makeplots", action="store_true", help="Make a count heatmap; requires matplotlib")
     p.add_argument("-ref", type=Path, help="Optional reference protein FASTA for separate BLASTP evidence")
+    p.add_argument("--no-progress", action="store_true", help="Hide live progress, elapsed time, and estimated remaining time")
     if name == "OmniGenie":
         p.add_argument("-genie", required=True, help="Supported library/name, e.g. iron, atp, gram")
     if name == "HmmGenie":
@@ -323,12 +325,15 @@ def run(name, args):
         (out / (name.lower() + "-run.json")).write_text(payload)
     save_manifest()
     samples, rows, all_domains, all_clusters, all_references, motifs = [], [], [], [], [], []
+    progress = Progress(name, len(inputs), enabled=not getattr(args, "no_progress", False))
     try:
+        progress.start()
         manifest["tools"] = {exe: tool_version(exe) for exe in needed}
         packages = (["biopython"] if args.gbk else []) + (["matplotlib", "numpy"] if args.makeplots else [])
         manifest["python_packages"] = {package: importlib.metadata.version(package) for package in packages}
         paths = combined_profiles(models, raw)
         for index, source in enumerate(inputs, 1):
+            progress.begin_sample(source.name)
             tag = "sample{:06d}".format(index)
             input_hash = checksum(source)
             if args.orfs:
@@ -336,26 +341,34 @@ def run(name, args):
             elif args.gbk:
                 proteins = io.genbank(source)
             else:
+                progress.set_stage("Predicting genes (Prodigal)")
                 predicted = orfs / (tag + ".prodigal.faa")
                 cmd = ["prodigal", "-i", source.resolve(), "-a", predicted, "-o", orfs / (tag + ".prodigal.gbk"),
                        "-g", args.translation_table, "-p", "meta" if args.meta else "single", "-q"]
                 checked(cmd, orfs / (tag + ".prodigal.log"), manifest)
                 proteins = io.prodigal_fasta(predicted)
             fasta = orfs / (tag + ".faa")
+            progress.set_stage("Preparing protein sequences")
             lookup = io.write_search_fasta(fasta, proteins)
             table(orfs / (tag + ".protein_ids.tsv"), ["search_id", "protein_id", "contig", "start", "end", "strand", "gene_order"],
                   [{"search_id": k, "protein_id": p.identifier, "contig": p.contig, "start": p.start, "end": p.end,
                     "strand": p.strand, "gene_order": p.order} for k, p in lookup.items()])
+            progress.set_stage("HMM search")
             domains = search(models, paths, fasta, raw, tag, args.t, lookup, manifest) if lookup else []
             hits = collapse(domains)
             if effective == "AMRGenie":
                 from .amr import resolve_parents
                 hits = resolve_parents(hits)
+            progress.set_stage("Annotating hits and genomic context")
             clusters = context.assign_clusters(hits, lookup, cluster_enabled, args.d)
             context.annotate(effective, hits, lookup, cluster_enabled)
             if effective == "ATPGenie" and lookup:
+                progress.set_stage("ATP ion-preference search")
                 ion_preferences(hits, models, paths, fasta, raw, tag, args, lookup, manifest)
+            if lookup and references:
+                progress.set_stage("Reference search (BLASTP)")
             refs = reference_hits(references, fasta, lookup, raw, tag, args.t, manifest) if lookup and references else []
+            progress.set_stage("Collecting sample results")
             for ref in refs:
                 ref["sample"], ref["protein_id"] = source.name, lookup[ref.pop("target")].identifier
                 all_references.append(ref)
@@ -381,6 +394,7 @@ def run(name, args):
             samples.append(sample)
             manifest["samples"].append(dict(path=str(source.resolve()), sha256=input_hash, search_fasta=str(fasta), **sample))
             if getattr(args, "heme", False) or getattr(args, "hematite", False):
+                progress.set_stage("Scanning protein motifs")
                 for protein in proteins:
                     hc = context.heme_motifs(protein.sequence)
                     hb = len(re.findall(r"G.[HR].C[PLAV]G", protein.sequence))
@@ -388,6 +402,8 @@ def run(name, args):
                     if (getattr(args, "heme", False) and (hc or hb)) or hm:
                         motifs.append({"sample": source.name, "protein_id": protein.identifier, "heme_c_motifs": hc,
                                        "heme_b_motifs": hb, "hematite_motifs": hm, "sequence": protein.sequence})
+            progress.finish_sample()
+        progress.set_stage("Writing reports" + (" and plots" if args.makeplots else ""))
         write_outputs(out, name, models, samples, rows, all_domains, all_clusters, all_references, args, motifs)
         manifest["status"] = "complete"
     except BaseException as exc:
@@ -395,7 +411,12 @@ def run(name, args):
         raise
     finally:
         manifest["finished_utc"] = datetime.now(timezone.utc).isoformat()
-        save_manifest()
+        saved = False
+        try:
+            save_manifest()
+            saved = True
+        finally:
+            progress.close(success=saved and manifest["status"] == "complete")
     print("{} results: {}".format(name, out))
 
 

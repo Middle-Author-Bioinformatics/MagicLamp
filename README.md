@@ -2,7 +2,7 @@
 
 A shared, maintained suite for screening protein sequences and genomes against
 curated HMM libraries. `MagicLamp.py` dispatches only the `latest/` package
-(version 4.1.0). Historical implementations are labeled and retained in `legacy/`.
+(version 4.1.1). Historical implementations are labeled and retained in `legacy/`.
 AbxGenie and BTEXGenie are excluded from this version.
 
 ## Install
@@ -77,6 +77,17 @@ options are `-t`, `-cat`, `--norm`, `-inflation` (default 1000 proteins), `-ref`
 `python MagicLamp.py GENIE --help` for the exact options. Output directories must
 be new or empty. External command failures stop the run and record failure;
 unknown options are rejected.
+
+Runs show live progress on stderr: percent completed, finished/total samples,
+elapsed time, estimated remaining sample-processing time, the current stage,
+and the sample filename. Terminals refresh one line every second, including
+while Prodigal, HMMER, or BLASTP is running. Redirected logs use ordinary lines
+at sample boundaries and every 30 seconds. Use `--no-progress` to hide it.
+Percent is based on completed samples, not HMMER's internal search progress.
+ETA starts after the first finished sample and assumes similar sample runtimes;
+it is approximate for mixed sample sizes and excludes final report/plot writing.
+A single-sample run shows its stage and elapsed time but cannot estimate ETA.
+The display reaches 100% only after reports and the final run manifest are saved.
 
 ## Maintained commands and models
 
