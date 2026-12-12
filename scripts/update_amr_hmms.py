@@ -89,7 +89,7 @@ def main(argv=None):
                 raise ValueError(accession + " changed upstream; review and rerun with --update")
             chosen = [targets[t] for t in spec["targets"]]
             classes = sorted({x for t in chosen for x in t["drug_classes"]})
-            props = dict(spec, evidence_type="amr_family" if policy == "tc" else "broad_domain",
+            props = dict(spec, evidence_type=spec.get("evidence_type", "amr_family" if policy == "tc" else "broad_domain"),
                          drug_classes=classes,
                          antibiotics=sorted({x for t in chosen for x in t["antibiotics"]}),
                          mechanism=spec.get("mechanism") or "; ".join(sorted({t["mechanism"] for t in chosen})),
@@ -101,7 +101,9 @@ def main(argv=None):
             rows.append(dict(zip(FIELDS, [accession, path.name, header["ACC"], header["NAME"],
                 ncbi[accession]["gene_symbol"] if policy == "tc" else header["NAME"],
                 header.get("DESC", header["NAME"]),
-                "/".join(classes) if policy == "tc" else "context_domains", policy, seq, dom, "", digest,
+                "context_regulators" if spec.get("context_gene") else "/".join(classes) if policy == "tc" else "context_domains",
+                policy, seq, dom, "", digest,
+                "NCBI AMRFinder regulatory context" if spec.get("context_gene") else
                 "NCBI AMRFinder curated family" if policy == "tc" else "Pfam broad domain; not an AMR call",
                 json.dumps(props, sort_keys=True)])))
             sources.append(dict(model=accession, accession=header["ACC"], sha256=digest, source_url=url))

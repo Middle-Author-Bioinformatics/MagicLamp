@@ -1,5 +1,5 @@
 {
-  "retrieved_utc": "2026-12-09T16:18:30.915133+00:00",
+  "retrieved_utc": "2026-12-12T17:31:20.669548+00:00",
   "ncbi_db_versions": [
     "2026-10-29.1"
   ],
@@ -281,6 +281,48 @@
       "accession": "PF03706.20",
       "sha256": "ded3fdd07a102797d78086197f6a4f07d3c48e985d2cb66b17196f75085d5e98",
       "source_url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF03706/?annotation=hmm"
+    },
+    {
+      "model": "NF000186.1",
+      "accession": "NF000186.1",
+      "sha256": "06f7042b9e3e28c0dbadb7aaae27bf25904b37e391d09df4b5ca39420de7c265",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF033108.1",
+      "accession": "NF033108.1",
+      "sha256": "82ff59a29ca69bedb1ef21e2c837d53865e5b53990ab296a25b73df197762f7d",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF000243.1",
+      "accession": "NF000243.1",
+      "sha256": "497969e01e965f0c41cb89db0280f4f45c82aa4f9095bf4814a3585e121dff76",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF000244.1",
+      "accession": "NF000244.1",
+      "sha256": "b9c441fb3386d5a59a2f4e57206a9e8f6ebdab483a85816de0eb779d01c7fa20",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF033109.1",
+      "accession": "NF033109.1",
+      "sha256": "69928e0253950ef2f80495b6b7c8bede35e491dd1b580fd69db63b2c1e5e64a7",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF000401.1",
+      "accession": "NF000401.1",
+      "sha256": "261db454a6165c50dd48b276e0c145052d30a3316281c6eb4619737d965501ef",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
+    },
+    {
+      "model": "NF033091.0",
+      "accession": "NF033091.0",
+      "sha256": "d6337d213a7874848d3848f776879d8a40cdc170cea237781ba84e523c77e964",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest/NCBIfam-AMRFinder.HMM.tar.gz"
     }
   ]
 }

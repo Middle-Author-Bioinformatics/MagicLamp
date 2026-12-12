@@ -2,7 +2,7 @@
 
 A shared, maintained suite for screening protein sequences and genomes against
 curated HMM libraries. `MagicLamp.py` dispatches only the `latest/` package
-(version 4.1.1). Historical implementations are labeled and retained in `legacy/`.
+(version 4.2.0). Historical implementations are labeled and retained in `legacy/`.
 AbxGenie and BTEXGenie are excluded from this version.
 
 ## Install
@@ -70,6 +70,10 @@ Clustering uses sample and contig boundaries and the genomic CDS order, with
 are connected neighborhoods, can include singletons, ignore strand, and do not
 wrap across a circular chromosome origin. Use `--no-cluster` to disable them for
 GenBank/nucleotide input. Protein input always disables them.
+AMRGenie instead defaults to `-d 10` and bounds the total group span by both
+10 intervening CDSs between the outermost hits and `--amr-max-span-bp 20000`.
+Its mechanism-specific support uses direct distances rather than transitive
+cluster membership. Other libraries retain their default of five intervening CDSs.
 
 Use `--meta` only for Prodigal metagenomic mode on nucleotide FASTA. Other common
 options are `-t`, `-cat`, `--norm`, `-inflation` (default 1000 proteins), `-ref`
@@ -102,7 +106,7 @@ The display reaches 100% only after reports and the final run manifest are saved
 | MotiliGenie | `hmms/motility` | 61 | TC |
 | RiboGenie | `hmms/ribo` | 266 | TC |
 | ResistiGenie | `hmms/resist` | 55 | TC |
-| AMRGenie | `hmms/amr` | 27 AMR + 19 broad-domain profiles | NCBI TC; Pfam GA for separate context evidence |
+| AMRGenie | `hmms/amr` | 27 AMR + 7 regulatory + 19 broad-domain profiles | NCBI TC; Pfam GA for separate context evidence |
 | SporeGenie | `hmms/spore` | 83 | TC |
 | GasGenie | `hmms/gas` | 26 | Curated sequence score + E ≤ 0.1 |
 | PlasticGenie | `hmms/plastics` | 50 | TC |
@@ -188,6 +192,16 @@ classes, and `amr_marker_summary.csv` reports coverage/status for all 41 targets
 in every sample. Broad domains are counted separately from AMR-family evidence.
 The detailed CSV includes mechanism, candidate targets, source classification,
 and interpretation. These reports do not predict susceptibility.
+
+AMRGenie now assesses bounded genomic neighborhoods: VanH-A-X order/strand,
+optional mec/bla regulatory partners, and ordered AAC/APH domains on the same
+protein. `amr_context_supported.csv` contains context/architecture-supported
+candidates; `amr_prioritized_hits.csv` also retains AMR families without a
+mandatory neighborhood requirement. `amr_neighborhoods.csv` lists each focal
+curated-family protein and its directly local partners, ORF gaps, and bp gaps.
+Regulatory profiles are support-only and do not count as independent resistance
+determinants. Broad domains are never promoted through proximity. Isolated
+multi-gene components are flagged for review, not declared proven false positives.
 
 Several requested genes have group-level HMMs or broad domains only. Native
 targets require variant analysis; 23S rRNA requires nucleotide analysis and is

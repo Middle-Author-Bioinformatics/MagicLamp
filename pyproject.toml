@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "magiclamp-bio"
-version = "4.1.1"
+version = "4.2.0"
 description = "Curated microbial HMM screening with the MagicLamp genie suite"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"

@@ -2,10 +2,11 @@
 from collections import defaultdict
 import json
 from pathlib import Path
+from . import amr_context
 
 AMR_FIELDS = ["drug_classes", "antibiotics", "mechanism", "evidence_type",
               "target_candidates", "specific_targets", "source_drug_class", "source_drug_subclass",
-              "interpretation", "architecture_evidence"]
+              "interpretation", "architecture_evidence"] + amr_context.FIELDS
 
 
 def panel():
@@ -44,6 +45,8 @@ def annotate_rows(rows, models):
                    interpretation=props["note"], architecture_evidence="")
         if props["evidence_type"] == "broad_domain":
             row["interpretation"] = "Broad domain only; candidate genes are not identified. " + props["note"]
+        elif props["evidence_type"] == "regulatory_context":
+            row["interpretation"] = "Regulatory context only; not an independent AMR determinant. " + props["note"]
         else:
             row["interpretation"] = "Curated AMR family HMM evidence; no phenotype or exact allele call. " + props["note"]
         if props.get("component"):
@@ -97,6 +100,10 @@ def write_reports(out, models, samples, rows, table):
                 specific_family_proteins=len({r["protein_id"] for r in exact}),
                 group_family_proteins=len({r["protein_id"] for r in family if r not in exact}),
                 broad_domain_proteins=len({r["protein_id"] for r in broad}),
+                regulatory_context_proteins=len({r["protein_id"] for r in hits if r["evidence_type"] == "regulatory_context"}),
+                context_supported_proteins=len({r["protein_id"] for r in family if r.get("amr_evidence") in amr_context.SUPPORTED}),
+                context_review_proteins=len({r["protein_id"] for r in family if r.get("amr_evidence") in
+                                            {"component_requires_review", "system_component_requires_review"}}),
                 paired_component_proteins=len({r["protein_id"] for r in components if
                                               r["architecture_evidence"] == "AAC_and_APH_on_same_protein"}),
                 models=";".join(sorted({r["model"] for r in hits})),
@@ -112,6 +119,9 @@ def write_reports(out, models, samples, rows, table):
                                                for d in t["antibiotics"]})),
                 amr_family_proteins=len({r["protein_id"] for r in family}),
                 broad_domain_proteins=len({r["protein_id"] for r in broad}),
+                regulatory_context_proteins=len({r["protein_id"] for r in hits if r["evidence_type"] == "regulatory_context"}),
+                context_supported_proteins=len({r["protein_id"] for r in family if r.get("amr_evidence") in amr_context.SUPPORTED}),
+                prioritized_family_proteins=len({r["protein_id"] for r in family if r.get("amr_evidence") in amr_context.PRIORITIZED}),
                 family_models=";".join(sorted({r["model"] for r in family})),
                 family_names=";".join(sorted({r["gene"] for r in family})),
                 search_status=sample["status"],
@@ -123,3 +133,4 @@ def write_reports(out, models, samples, rows, table):
     from .engine import COMMON
     table(out / "amr_family_hits.csv", COMMON + AMR_FIELDS,
           [r for r in rows if r["evidence_type"] == "amr_family"], ",")
+    amr_context.write_reports(out, rows, COMMON + AMR_FIELDS, table)
