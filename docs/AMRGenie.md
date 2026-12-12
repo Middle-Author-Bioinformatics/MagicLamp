@@ -98,6 +98,9 @@ source accessions, exact thresholds, checksums, and upstream classification.
 
 | File | Contents |
 |---|---|
+| `amr_clusters.txt` | Readable review with a legend, assessment counts, reasons, and `####` before every cluster; genes sorted by genomic position |
+| `amr_clusters.csv` | Visual CSV containing `####` separator rows between groups; do not use it for quantitative counts |
+| `amr_hit_assessment.csv` | Compact, separator-free CSV with assessment, candidate/exclusion decision, reason, coordinates and underlying context fields |
 | `summary.csv`, `amrgenie-summary.csv` | Passing protein/model hits, with original protein IDs, sequences, scores, positions when available, mechanism, panel drug classes/antibiotics, evidence type, candidate targets, specific family targets, upstream NCBI classes/subclasses, interpretation, and fusion architecture evidence |
 | `amr_family_hits.csv` | Detailed rows restricted to curated AMR-family HMMs; broad Pfam domains excluded |
 | `amr_category_summary.csv` | One row per sample and panel drug class; separate distinct-protein counts for curated families and broad domains, family names/models, searched-model count and sample status |
@@ -249,6 +252,69 @@ suppression, sibling retention, split versus same-protein fusion components,
 category filtering, and zero-hit samples. Shared tests exercise real HMMER with
 protein and GenBank inputs for every genie. These are software/reference checks;
 they do not establish sensitivity or specificity against phenotypic AST.
+
+## Readable cluster review and report-only regeneration
+
+Use `amr_clusters.txt` as the entry point for manual review. It contains one
+`####`-delimited block per sample/contig/cluster, including singleton clusters.
+Each hit has its HMM family, a clear assessment and reason, and the stored context
+explanation. Identically named cluster IDs in different samples or contigs stay
+separate. Hits without a cluster ID are explicitly shown as unclustered protein
+groups, without inventing genomic neighborhoods from protein identifiers.
+
+The original `summary.csv` remains a machine-readable inventory of all passing
+protein-family hits. It is not a list of confirmed functional AMR pathways.
+`amr_prioritized_hits.csv` includes curated AMR-family candidates without a
+mandatory neighbor requirement, so it can resemble `amr_family_hits.csv` when
+most detections fall in that class. `amr_context_supported.csv` is genetic-context
+or domain-architecture support, not experimental confirmation of AMR function.
+
+The new `amr_assessment` labels make the distinctions explicit:
+
+| Label | Meaning | `exclude_from_determinant_calls` |
+|---|---|---|
+| `CONTEXT_SUPPORTED_CANDIDATE` | Proposed mechanism has genetic neighborhood support; activity untested | `no` (candidate only) |
+| `FUSION_ARCHITECTURE_SUPPORTED` | Expected ordered same-protein AAC/APH architecture; activity untested | `no` (candidate only) |
+| `AMR_FAMILY_CANDIDATE` | Curated family match without a mandatory context requirement; group/allele uncertainty may remain | `no` (candidate only) |
+| `NOT_AMR_EVIDENCE` | Nonspecific family/domain hit cannot establish an AMR determinant | `yes`, for this hit alone |
+| `VARIANT_ANALYSIS_REQUIRED` | Native-target family presence is not resistance evidence | `yes`, from gene presence alone |
+| `REGULATOR_ONLY` | Supporting regulation is not an independent determinant | `yes`, for this hit alone |
+| `INCOMPLETE_OR_UNSUPPORTED_SYSTEM` | Proposed local multi-gene system was not established | `review` |
+| `SYSTEM_ARRANGEMENT_CONFLICT` | Local candidates fail required order/orientation | `review` |
+| `FUSION_NOT_ESTABLISHED` | Requested fusion was not established; separate components can still have independent resistance activity | `review` |
+| `CONTEXT_NOT_ASSESSED` | Required genomic context is unavailable/disabled | `not_assessed` |
+| `ASSESSMENT_UNAVAILABLE` | Stored evidence is missing/unrecognized | `not_assessed` |
+
+An exclusion decision is about interpreting a hit as an AMR determinant. It does
+not mean the HMM match is statistically spurious, the gene is absent, or the
+isolate is susceptible. Missing partners do not prove a false-positive gene.
+Every label has an `assessment_reason`; the underlying evidence and original
+counts remain available. The review counts protein/model rows, not distinct genes.
+
+After updating the installed package, regenerate review files from completed
+AMRGenie 4.2+ results without repeating the searches:
+
+```bash
+MagicLamp.py AMRGenie \
+  --report-only /path/to/amr_context_results \
+  -out /path/to/amr_cluster_review
+
+less /path/to/amr_cluster_review/amr_clusters.txt
+```
+
+The input may also be a detailed `summary.csv` or gzip-compressed summary. A
+directory lookup prefers `summary.csv`, then `summary.csv.gz`, then the familiar
+`amrgenie-summary.csv`/`.csv.gz` aliases. Sequences are discarded while loading
+the review data. Neither search executables nor HMM databases are searched.
+The default output is a new `amr_review` subdirectory of the source results;
+an explicit output must likewise be new or empty. Source files are preserved.
+
+`amr_review-run.json` records source checksums, original version/parameters,
+and the reporting version. This mode reformats existing evidence; it does not
+reassess gene neighborhoods, recover missing coordinates, call variants, or
+determine gene function. Pre-4.2 summaries without stored `amr_evidence` need a
+context-capable analysis first. A present source manifest must identify a
+completed AMRGenie run.
 
 Neighborhood tests add positive and conflicting GenBank loci from those reference
 proteins, both-strand core arrangements, distance/bp limits, cross-contig and

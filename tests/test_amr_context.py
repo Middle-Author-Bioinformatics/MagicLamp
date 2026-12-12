@@ -208,6 +208,11 @@ class RealContextTests(unittest.TestCase):
             with (root/'out/amr_context_supported.csv').open() as f:rows=list(csv.DictReader(f))
             self.assertEqual({r['sample'] for r in rows},{'good.gbk'})
             self.assertEqual({r['gene'] for r in rows},{'vanH','vanA','vanX'})
+            with (root/'out/amr_hit_assessment.csv').open() as f:assessment=list(csv.DictReader(f))
+            core=[r for r in assessment if r['evidence_type']=='amr_family']
+            self.assertTrue(all(r['amr_assessment']=='CONTEXT_SUPPORTED_CANDIDATE' for r in core if r['sample']=='good.gbk'))
+            self.assertTrue(all(r['amr_assessment']=='SYSTEM_ARRANGEMENT_CONFLICT' for r in core if r['sample']=='conflict.gbk'))
+            self.assertIn('\n####\n',(root/'out/amr_clusters.txt').read_text())
             self.assertEqual(json.loads((root/'out/run.json').read_text())['max_intervening_cds'],10)
             result=subprocess.run([sys.executable,str(ROOT/'MagicLamp.py'),'OmniGenie','-genie','amr',
                 '-bin_dir',str(inputs),'-bin_ext','gbk','--gbk','--no-progress','-out',str(root/'omni')],

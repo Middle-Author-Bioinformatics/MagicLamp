@@ -15,6 +15,7 @@ def main(argv=None):
             print("  {:16s} {}".format(name, description))
         print("\nProtein FASTA: --orfs, no clustering. GenBank: --gbk, genomic clustering.\n"
               "Validate libraries: magiclamp validate\nCheck installation: magiclamp doctor --smoke-test\n"
+              "Review existing AMR results: MagicLamp.py AMRGenie --report-only RESULTS [-out NEW_DIR]\n"
               "AbxGenie and BTEXGenie are excluded; historical implementations are in legacy/.")
         return 0
     if argv[0] in {"--version", "version"}:

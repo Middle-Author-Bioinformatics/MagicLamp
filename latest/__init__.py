@@ -1,2 +1,2 @@
 """The maintained MagicLamp suite. Historical implementations live in legacy/."""
-__version__ = "4.2.0"
+__version__ = "4.2.1"

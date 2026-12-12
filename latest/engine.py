@@ -42,6 +42,8 @@ def make_parser(name):
     p.add_argument("--makeplots", action="store_true", help="Make a count heatmap; requires matplotlib")
     p.add_argument("-ref", type=Path, help="Optional reference protein FASTA for separate BLASTP evidence")
     p.add_argument("--no-progress", action="store_true", help="Hide live progress, elapsed time, and estimated remaining time")
+    if name == "AMRGenie":
+        p.epilog = "Existing results: MagicLamp.py AMRGenie --report-only RESULTS [-out NEW_REVIEW_DIR]"
     if name == "OmniGenie":
         p.add_argument("-genie", required=True, help="Supported library/name, e.g. iron, atp, gram")
     if name == "HmmGenie":
@@ -446,6 +448,9 @@ def main(name, argv=None):
     arguments = list(sys.argv[1:] if argv is None else argv)
     if arguments and arguments[0] == name:
         arguments.pop(0)
+    if name == "AMRGenie" and any(a == "--report-only" or a.startswith("--report-only=") for a in arguments):
+        from .amr_review import main as review
+        return review(arguments)
     args = make_parser(name).parse_args(arguments)
     try:
         run(name, args)
