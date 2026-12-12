@@ -2,11 +2,11 @@
 from collections import defaultdict
 import json
 from pathlib import Path
-from . import amr_context
+from . import amr_context, amr_review
 
 AMR_FIELDS = ["drug_classes", "antibiotics", "mechanism", "evidence_type",
               "target_candidates", "specific_targets", "source_drug_class", "source_drug_subclass",
-              "interpretation", "architecture_evidence"] + amr_context.FIELDS
+              "interpretation", "architecture_evidence"] + amr_context.FIELDS + amr_review.FIELDS
 
 
 def panel():
@@ -52,6 +52,7 @@ def annotate_rows(rows, models):
         if props.get("component"):
             row["architecture_evidence"] = ("AAC_and_APH_on_same_protein" if
                 components[(row["sample"], row["protein_id"])] == {"AAC", "APH"} else "single_component_only")
+    amr_review.annotate(rows)
 
 
 def write_reports(out, models, samples, rows, table):
@@ -134,3 +135,4 @@ def write_reports(out, models, samples, rows, table):
     table(out / "amr_family_hits.csv", COMMON + AMR_FIELDS,
           [r for r in rows if r["evidence_type"] == "amr_family"], ",")
     amr_context.write_reports(out, rows, COMMON + AMR_FIELDS, table)
+    amr_review.write_reports(out, rows, [s["sample"] for s in samples])

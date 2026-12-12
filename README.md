@@ -2,7 +2,7 @@
 
 A shared, maintained suite for screening protein sequences and genomes against
 curated HMM libraries. `MagicLamp.py` dispatches only the `latest/` package
-(version 4.2.0). Historical implementations are labeled and retained in `legacy/`.
+(version 4.2.1). Historical implementations are labeled and retained in `legacy/`.
 AbxGenie and BTEXGenie are excluded from this version.
 
 ## Install
@@ -202,6 +202,27 @@ curated-family protein and its directly local partners, ORF gaps, and bp gaps.
 Regulatory profiles are support-only and do not count as independent resistance
 determinants. Broad domains are never promoted through proximity. Isolated
 multi-gene components are flagged for review, not declared proven false positives.
+
+Start visual inspection with `amr_clusters.txt` or `amr_clusters.csv`: genes are
+sorted within each sample/contig/cluster, and each group begins with `####`.
+The CSV is a visual report; use the separator-free `amr_hit_assessment.csv`
+for filtering and analysis. It puts a plain assessment, exclusion/review decision,
+and explanation ahead of the detailed coordinates and HMM evidence. Nonspecific
+domains, native targets requiring variants, regulators alone, incomplete systems,
+and supported candidates are explicitly distinguished. None establishes measured
+AMR activity or susceptibility.
+
+Existing AMRGenie 4.2+ results can generate these reports without rerunning HMMER:
+
+```bash
+MagicLamp.py AMRGenie --report-only /path/to/amr_context_results \
+  -out /path/to/amr_cluster_review
+```
+
+The source can be a results directory or detailed `summary.csv`/`.csv.gz` file.
+The review directory must be new/empty; original results are preserved. This
+command reformats stored evidence, with source checksums recorded in
+`amr_review-run.json`; it performs no new HMM, neighborhood, or variant analysis.
 
 Several requested genes have group-level HMMs or broad domains only. Native
 targets require variant analysis; 23S rRNA requires nucleotide analysis and is
