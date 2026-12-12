@@ -30,7 +30,10 @@ def make_parser(name):
     group.add_argument("--gbk", action="store_true", help="Annotated GenBank CDS translations; cluster by genomic order")
     p.add_argument("--meta", action="store_true", help="Prodigal metagenomic mode for nucleotide FASTA")
     p.add_argument("--no-cluster", action="store_true", help="Disable genomic neighborhoods for nucleotide/GenBank inputs")
-    p.add_argument("-d", type=int, default=5, help="Maximum intervening CDSs between neighboring hits (default 5)")
+    p.add_argument("-d", type=int, default=None, help="Maximum intervening CDSs (default: AMRGenie 10, other libraries 5)")
+    if name in {"AMRGenie", "OmniGenie"}:
+        p.add_argument("--amr-max-span-bp", type=int, default=20000,
+                       help="Maximum AMR neighborhood span in bp (default 20000; AMR library only)")
     p.add_argument("-translation_table", type=int, default=11, help="Prodigal translation table")
     p.add_argument("--norm", action="store_true", help="Normalize counts per -inflation proteins")
     p.add_argument("-inflation", type=int, default=1000)
@@ -250,6 +253,11 @@ def write_outputs(out, name, models, samples, rows, domains, clusters, reference
 
 
 def run(name, args):
+    effective = resolve_name(args.genie) if name == "OmniGenie" else name
+    if args.d is None:
+        args.d = 10 if effective == "AMRGenie" else 5
+    if getattr(args, "amr_max_span_bp", 20000) < 1:
+        raise ValueError("--amr-max-span-bp must be positive")
     if args.t < 1 or args.d < 0 or args.inflation < 1:
         raise ValueError("Threads/inflation must be positive and -d must be nonnegative")
     if args.meta and (args.orfs or args.gbk):
@@ -318,6 +326,10 @@ def run(name, args):
             "sha256": checksum(Path(__file__).parent / "manifests/AMRGenie_panel.json"),
             "variants_assessed": False, "rrna_assessed": False, "phenotype_predicted": False,
             "category_summary_counts": "raw distinct proteins, unaffected by --norm",
+            "context_rules_sha256": checksum(Path(__file__).parent / "manifests/AMRGenie_context.json"),
+            "max_neighborhood_span_bp": args.amr_max_span_bp,
+            "proximity_policy": "bounded total ORF/bp span; mechanism support uses direct comparisons",
+            "regulators_are_support_only": True,
         }
     def save_manifest():
         payload = json.dumps(manifest, indent=2) + "\n"
@@ -347,6 +359,10 @@ def run(name, args):
                        "-g", args.translation_table, "-p", "meta" if args.meta else "single", "-q"]
                 checked(cmd, orfs / (tag + ".prodigal.log"), manifest)
                 proteins = io.prodigal_fasta(predicted)
+                if effective == "AMRGenie":
+                    lengths = io.nucleotide_contig_lengths(source)
+                    for protein in proteins:
+                        protein.contig_length = lengths.get(protein.contig, "")
             fasta = orfs / (tag + ".faa")
             progress.set_stage("Preparing protein sequences")
             lookup = io.write_search_fasta(fasta, proteins)
@@ -360,8 +376,12 @@ def run(name, args):
                 from .amr import resolve_parents
                 hits = resolve_parents(hits)
             progress.set_stage("Annotating hits and genomic context")
-            clusters = context.assign_clusters(hits, lookup, cluster_enabled, args.d)
+            clusters = context.assign_clusters(hits, lookup, cluster_enabled, args.d,
+                **({"bounded": True, "max_span_bp": args.amr_max_span_bp} if effective == "AMRGenie" else {}))
             context.annotate(effective, hits, lookup, cluster_enabled)
+            if effective == "AMRGenie":
+                from . import amr_context
+                amr_context.assess(hits, domains, lookup, cluster_enabled, args.d, args.amr_max_span_bp, models)
             if effective == "ATPGenie" and lookup:
                 progress.set_stage("ATP ion-preference search")
                 ion_preferences(hits, models, paths, fasta, raw, tag, args, lookup, manifest)
@@ -382,6 +402,8 @@ def run(name, args):
                            domain_cutoff=model.domain_cutoff if model.domain_cutoff is not None else "",
                            contig=protein.contig, start=protein.start, end=protein.end, strand=protein.strand,
                            gene_order=protein.order, sequence=protein.sequence)
+                if effective == "AMRGenie":
+                    row.update({k: hit.get(k, "") for k in amr_context.FIELDS})
                 rows.append(row)
             for hit in domains:
                 all_domains.append(dict(sample=source.name, protein_id=lookup[hit["target"]].identifier,

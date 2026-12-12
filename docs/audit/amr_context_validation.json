@@ -1,0 +1,27 @@
+{
+  "suite_version": "4.2.0",
+  "python": "3.12.16",
+  "tests_passed": 48,
+  "tests_failed": 0,
+  "tests_skipped": 0,
+  "amr_profiles": 53,
+  "amr_determinant_profiles": 27,
+  "regulatory_support_profiles": 7,
+  "broad_profiles": 19,
+  "suite_profiles_validated": 997,
+  "default_max_intervening_cds": 10,
+  "default_amr_max_span_bp": 20000,
+  "panel_sha256": "31df9a558be002d00245fea0a17082b35c242029f48ca3d92f6ac1efe3d0c4c9",
+  "context_rules_sha256": "084c06a12315efa8b89df4b36b5895b261bdf1b521690e0541fab359d7c44f49",
+  "verification": [
+    "Full unittest suite with real HMMER 3.4, Prodigal 2.6.3 and BLAST+ 2.17.0",
+    "Both-strand VanHAX support and order/strand/contig/distance counterexamples",
+    "No transitive-chain or same-protein multi-gene completion; no broad-domain promotion",
+    "Optional mec/bla regulators do not invalidate isolated determinants",
+    "Ordered AAC/APH fusion versus overlapping, reversed or separate components",
+    "Seven added regulatory profiles detected by HMMER consensus controls, excluded from determinant counts",
+    "Nucleotide contig lengths, boundary flags, protein-only limitations and OmniGenie defaults",
+    "Wheel and sdist built; installed wheel outside checkout reports three supported reference VanHAX core genes"
+  ],
+  "limitations": "Context heuristics, not validated false-positive probabilities, operon transcription, gene integrity or AST phenotype prediction."
+}

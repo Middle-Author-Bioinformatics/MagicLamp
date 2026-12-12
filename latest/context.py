@@ -3,7 +3,7 @@ from collections import defaultdict
 import re
 
 
-def assign_clusters(hits, proteins, enabled, max_intervening=5):
+def assign_clusters(hits, proteins, enabled, max_intervening=5, max_span_bp=None, bounded=False):
     if not enabled:
         for hit in hits:
             hit["cluster_id"] = ""
@@ -18,7 +18,16 @@ def assign_clusters(hits, proteins, enabled, max_intervening=5):
         ordered = sorted(targets, key=lambda t: proteins[t].order)
         groups = []
         for target in ordered:
-            if not groups or proteins[target].order - proteins[groups[-1][-1]].order - 1 > max_intervening:
+            split = not groups
+            if groups:
+                current = groups[-1]
+                split = proteins[target].order - proteins[current[-1]].order - 1 > max_intervening
+                if bounded:
+                    split |= proteins[target].order - proteins[current[0]].order - 1 > max_intervening
+                if max_span_bp is not None:
+                    split |= (max([proteins[target].end] + [proteins[t].end for t in current]) -
+                              min([proteins[target].start] + [proteins[t].start for t in current]) + 1 > max_span_bp)
+            if split:
                 groups.append([])
             groups[-1].append(target)
         for group in groups:

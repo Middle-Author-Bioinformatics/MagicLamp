@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "default_max_intervening_cds": 10,
+  "default_max_span_bp": 20000,
+  "distance_policy": "Exploratory, configurable bounds; not clinically calibrated thresholds.",
+  "rules": {
+    "vanHAX": {
+      "core_genes": ["vanH", "vanA", "vanX"],
+      "order": ["vanH", "vanA", "vanX"],
+      "orientation": "same strand; order in transcription direction",
+      "regulatory_support": ["vanR_A", "vanS_family"],
+      "limits": "VanS HMM is a multi-type family; a core plus regulatory-family hits is not a complete functional VanA operon call.",
+      "source": "https://doi.org/10.1128/AAC.49.1.470-472.2005"
+    },
+    "blaZ": {
+      "optional_regulators": ["blaI", "blaR1"],
+      "limits": "Regulatory proximity adds evidence; absence never invalidates the determinant. Divergent orientation is allowed.",
+      "source": "https://doi.org/10.1038/s41586-022-05583-3"
+    },
+    "mec": {
+      "optional_regulator_sets": [["mecI", "mecR1"], ["blaI", "blaR1"]],
+      "limits": "Absent or disrupted mec regulators occur in MRSA. SCCmec is not typed. Divergent orientation is allowed.",
+      "source": "https://doi.org/10.1038/s41586-022-05583-3"
+    },
+    "AAC_APH": {
+      "components": ["AAC", "APH"],
+      "max_alignment_overlap_aa": 20,
+      "requirement": "Same protein, AAC alignment before APH alignment at both ends. Nearby separate genes do not establish the fusion.",
+      "limits": "The 20-aa alignment-overlap allowance is an exploratory boundary tolerance, not a calibrated threshold. Architecture evidence, not expression, integrity, activity, or susceptibility prediction.",
+      "source": "https://doi.org/10.1107/S1399004714017775"
+    }
+  },
+  "general_limits": [
+    "Broad Pfam hits never become AMR gene calls through proximity.",
+    "Native target family presence does not establish a resistance-associated mutation.",
+    "Missing components can reflect assembly breaks or unsearched models; not a proven false positive.",
+    "No clustering across samples, contigs, or an unjoined circular origin.",
+    "No phenotype inference, operon transcription prediction, or new HMM cutoff calibration."
+  ]
+}

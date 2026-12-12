@@ -93,7 +93,7 @@ class CoreTests(Temporary):
                 self.assertTrue(all(m.annotation_source and m.category for m in models))
                 self.assertTrue(all(m.policy in {'ga', 'tc', 'score', 'classifier'} for m in models))
                 total += len(models)
-        self.assertEqual(total, 990)
+        self.assertEqual(total, 997)
 
     def test_override_requires_reviewed_checksums(self):
         library = self.root / 'gram'

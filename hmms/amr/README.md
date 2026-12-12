@@ -1,8 +1,10 @@
 # AMRGenie profiles
 
-46 original, unmodified amino-acid HMMER3 profiles:
+53 original, unmodified amino-acid HMMER3 profiles:
 
 - 27 NCBIfam-AMRFinder profiles, using sequence and domain trusted cutoffs (TC).
+- 7 NCBIfam-AMRFinder regulatory profiles, using TC, reported as support-only:
+  BlaI, BlaR1, two MecI types, MecR1, VanR-A, and a multi-type VanS family.
 - 19 Pfam profiles, using sequence and domain gathering cutoffs (GA), reported
   exclusively as broad-domain evidence.
 

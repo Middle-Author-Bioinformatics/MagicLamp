@@ -12,6 +12,8 @@ class Protein:
     end: object = ""
     strand: object = ""
     order: object = ""
+    contig_length: object = ""
+    contig_circular: bool = False
 
 
 def fasta(path, allow_empty=False):
@@ -57,6 +59,21 @@ def protein_fasta(path):
     return [Protein(identifier, sequence) for identifier, sequence, _ in fasta(path)]
 
 
+def nucleotide_contig_lengths(path):
+    """Read only lengths for boundary flags, without retaining assembled sequences."""
+    lengths, identifier = {}, None
+    with Path(path).open() as handle:
+        for line in handle:
+            if line.startswith(">"):
+                identifier = line[1:].split()[0]
+                if identifier in lengths:
+                    raise ValueError("Duplicate nucleotide contig ID: " + identifier)
+                lengths[identifier] = 0
+            elif identifier is not None:
+                lengths[identifier] += len("".join(line.split()))
+    return lengths
+
+
 def prodigal_fasta(path):
     proteins, ranks = [], {}
     for identifier, sequence, description in fasta(path, allow_empty=True):
@@ -97,7 +114,8 @@ def genbank(path):
                 if not sequence or set(sequence) - set("ACDEFGHIKLMNPQRSTVWYBXZJUO"):
                     raise ValueError("Invalid CDS translation {} in {}".format(identifier, path))
                 proteins.append(Protein(identifier, sequence, record.id, int(feature.location.start) + 1,
-                                        int(feature.location.end), feature.location.strand or "", order))
+                                        int(feature.location.end), feature.location.strand or "", order,
+                                        len(record), record.annotations.get("topology") == "circular"))
     if not records:
         raise ValueError("No GenBank records in {}".format(path))
     return proteins

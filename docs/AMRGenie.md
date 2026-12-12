@@ -2,7 +2,8 @@
 
 AMRGenie adds the supplied *Staphylococcus aureus* AMR marker panel to the
 maintained MagicLamp suite. It searches proteins against 27 original curated
-NCBIfam-AMRFinder HMMs and 19 original Pfam HMMs. The Pfam profiles include every
+AMR-family HMMs, seven supporting regulatory HMMs, and 19 original Pfam HMMs.
+All NCBI HMMs retain their curated TC thresholds. The Pfam profiles include every
 candidate accession in the supplied HTML, plus the MprF-associated PF03706
 profile. All profiles are bundled: runs require no network or database download.
 
@@ -19,7 +20,7 @@ installations need to reinstall the package after pulling this version:
 ```bash
 git pull --ff-only
 conda activate magiclamp
-bash setup.sh --install-only
+bash setup.sh --install-only --name magiclamp
 magiclamp validate -genie AMRGenie
 
 # One assembled genome per nucleotide FASTA.
@@ -35,6 +36,9 @@ magiclamp AMRGenie -bin_dir /path/to/annotations -bin_ext gbk --gbk -out amr_gen
 magiclamp OmniGenie -genie amr -bin_dir /path/to/proteins -bin_ext faa --orfs -out amr_omni
 python -m latest.AMRGenie --help
 ```
+
+If your environment has another name, such as `magiclamp4`, use that name for
+both `conda activate` and the installer's `--name` argument.
 
 Use a new/empty output directory. Nucleotide input uses Prodigal before the
 protein search; this does not add rRNA or variant analysis. GenBank input uses
@@ -78,7 +82,8 @@ and the sample-based estimate's limits.
 | cfr | Cfr-family model | Family evidence does not resolve all alleles or their drug effects |
 | optrA | OptrA model | AMR-family evidence |
 | poxtA | Broad ABC ATPase domain only | No PoxtA-specific call |
-| vanA, vanH, vanX | VanA, VanH, VanH-A/Pt, VanX models | Components do not establish a functional VanHAX operon |
+| vanA, vanH, vanX | VanA, VanH, VanH-A/Pt, VanX models | Local core order/strand assessed; components alone do not establish a functional operon |
+| Supporting regulators | BlaI, BlaR1, MecI (two types), MecR1, VanR-A, multi-type VanS | Supporting context only; not independent AMR determinants or new phenotype targets |
 | gyrA, grlA/parC, rpoB, rplC, rplD | Shared family/domain profiles | Gene/domain presence is not a resistance-associated variant |
 | walK/R, vraS/R, graR/S, cls2 | Shared regulator/kinase/PLD domains | These broad domains cannot identify the specific requested genes |
 | mprF | MprF-associated synthase TM profile PF03706 | Native-family context; resistance-associated variants not assessed |
@@ -86,7 +91,7 @@ and the sample-based estimate's limits.
 
 `latest/manifests/AMRGenie_panel.json` lists each of the 41 individual targets,
 model associations, specificity, mechanism, panel drug classes, antibiotics, and
-interpretation. `latest/manifests/AMRGenie.tsv` records all 46 active profiles,
+interpretation. `latest/manifests/AMRGenie.tsv` records all 53 active profiles,
 source accessions, exact thresholds, checksums, and upstream classification.
 
 ## CSV reports
@@ -97,6 +102,9 @@ source accessions, exact thresholds, checksums, and upstream classification.
 | `amr_family_hits.csv` | Detailed rows restricted to curated AMR-family HMMs; broad Pfam domains excluded |
 | `amr_category_summary.csv` | One row per sample and panel drug class; separate distinct-protein counts for curated families and broad domains, family names/models, searched-model count and sample status |
 | `amr_marker_summary.csv` | One row per sample and target, including all zero-hit/unassessed targets; separate specific-family, group-family, broad-domain and paired-component protein counts, model coverage and interpretation |
+| `amr_context_supported.csv` | Family hits with a supported VanHAX core, optional regulatory neighborhood, or ordered same-protein AAC/APH architecture |
+| `amr_prioritized_hits.csv` | Supported candidates plus curated AMR-family candidates without a mandatory context requirement; excludes isolated system/fusion components, regulators alone, and broad domains |
+| `amr_neighborhoods.csv` | One row per focal curated/regulatory-family protein with coordinates and directly bounded partners, ORF/bp gaps, supporting genes, rule/evidence labels, and boundary warnings; header only for protein-only/disabled clustering |
 | `counts.csv` | Standard model-by-sample matrix |
 | `categories.csv` | Standard category-by-sample matrix; Pfam profiles are in `context_domains` |
 | `domains.tsv` | All passing domain alignments, including suppressed parent-model alignments |
@@ -118,8 +126,74 @@ candidate target does not establish that target's presence.
 Reviewed parent models are suppressed from summary rows only when a matching
 child model hits the same protein. Raw domain output retains them. Competing
 sibling models remain visible rather than selecting a gene by comparing scores
-from different HMMs. No genomic VanHAX completeness call is made; GenBank/genome
-input provides coordinates and neighborhoods for inspection.
+from different HMMs. GenBank/genome input supports a local VanHAX **core**
+completeness label; this does not establish a complete functional operon.
+
+## Neighborhood assessment and false-positive risk
+
+AMRGenie defaults to `-d 10`; other genies retain `-d 5`. The AMR-specific
+`--amr-max-span-bp` defaults to 20000. Both are exploratory limits, not validated
+clinical cutoffs. Clusters must fit within the total ORF and bp bounds, preventing
+chains of nearby hits from producing arbitrarily large clusters. Individual
+mechanism assessment uses direct pairwise distances independently of cluster
+partitions. Focal windows in the neighborhood CSV may overlap.
+
+```bash
+MagicLamp.py AMRGenie -bin_dir genomes -bin_ext fna -out amr_context -t 24 \
+  -d 10 --amr-max-span-bp 20000
+```
+
+| Rule | Additional evidence | Limits |
+|---|---|---|
+| VanHAX core | Three distinct proteins with specific VanH, VanA and VanX family hits, all pairwise local on one contig, one strand, H-A-X order in transcription direction | Reports `3/3 core`; not a functional operon or resistance prediction. VanR-A/VanS-family partners are recorded separately; the VanS model does not resolve the VanA-specific sensor allele |
+| BlaZ regulatory context | Separate local BlaI and BlaR1 proteins, also local to each other | Optional support; missing regulators never remove a BlaZ family hit. Divergent transcription is allowed |
+| Mec regulatory context | Separate local MecI/MecR1 or BlaI/BlaR1 proteins | Optional support; regulator deletion/disruption occurs in resistant strains. Does not type SCCmec |
+| AAC/APH fusion | Passing AAC and APH alignments on the same protein, AAC before APH at both alignment ends, at most 20 aligned amino acids of overlap | Nearby separate genes do not establish the fusion. The overlap allowance is an exploratory boundary tolerance; architecture is not proof of intact function |
+| Broad domains/native targets | Explicit specificity/variant-analysis warning | Generic ligase, ABC, MFS, regulator and other domains are never converted to AMR genes through proximity |
+
+These are explainable evidence labels. No gene is declared a **proven false
+positive** solely because its neighbors were not detected. An isolated VanH/VanX
+or incomplete VanHAX set warrants review of the proposed system; the sequence
+may still be a real gene, a different system component, or separated by an
+assembly break. Native target genes still require variant analysis. No mutation
+caller or genotype-to-phenotype model is added.
+
+New fields in the detailed summary and family reports:
+
+- `amr_evidence`: `context_supported_candidate`, `fusion_architecture_supported`,
+  `amr_family_candidate`, `system_component_requires_review`,
+  `component_requires_review`, `regulatory_context_only`, `broad_family_only`,
+  or `variant_analysis_required`.
+- `context_requirement`, `context_rule`, `context_annotation`: explain whether
+  context is required for the proposed mechanism, optional, or unassessed.
+- `context_genes`, `context_proteins`, `neighbor_intervening_cds`,
+  `neighbor_bp_gaps`, `missing_context_genes`, `context_regulators`: record
+  directly local curated-family evidence. Generic Pfam hits cannot fill a
+  required gene slot. Empty missing-gene fields do not certify a full operon.
+- `neighborhood_span_bp`, `neighborhood_orf_span`: supported system spans.
+- `domain_architecture_status`: ordered same-protein fusion evidence, a single
+  component, or conflicting arrangement.
+- `false_positive_risk`: specificity/system warnings, not probabilities.
+  `not_determined` is not a statement that a hit is functional or error-free.
+- `contig_boundary`, `contig_length`, `contig_circular`: flag loci near linear
+  contig ends or an unjoined circular origin. Unknown lengths remain explicit.
+
+Protein FASTA has no genomic coordinates. With `--orfs` or `--no-cluster`,
+genomic support remains unassessed; same-protein domain architecture can still
+be evaluated. Contigs, samples, and circular origins are never joined to create
+a neighborhood. GenBank CDS ranks include skipped/pseudogene features. Missing
+families excluded by `-cat` are identified as unsearched when assessing VanHAX.
+
+The existing AMR-family counts remain raw family evidence. Additional marker
+and category count columns separate regulatory support and context-supported
+candidates, so missing context does not silently erase the original detections.
+
+The versioned rule description and references are in
+`latest/manifests/AMRGenie_context.json`, checksummed in each run:
+
+- [Tn1546/VanHAX and regulatory components](https://doi.org/10.1128/AAC.49.1.470-472.2005).
+- [Bla/Mec regulation and disrupted mec regulators](https://doi.org/10.1038/s41586-022-05583-3).
+- [AAC/APH bifunctional domain architecture](https://doi.org/10.1107/S1399004714017775).
 
 Marker `status` values:
 
@@ -175,3 +249,10 @@ suppression, sibling retention, split versus same-protein fusion components,
 category filtering, and zero-hit samples. Shared tests exercise real HMMER with
 protein and GenBank inputs for every genie. These are software/reference checks;
 they do not establish sensitivity or specificity against phenotypic AST.
+
+Neighborhood tests add positive and conflicting GenBank loci from those reference
+proteins, both-strand core arrangements, distance/bp limits, cross-contig and
+transitive-chain counterexamples, same-protein component checks, optional
+regulator behavior, contig-boundary flags, protein-only limitations, and the
+OmniGenie alias. HMMER consensus controls check detection of all seven new
+regulatory profiles without counting them as independent AMR determinants.

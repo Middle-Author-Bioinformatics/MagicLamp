@@ -997,6 +997,101 @@
       "specific_targets": [],
       "parent_models": [],
       "note": "Broad domain only; candidate associations are not gene identifications or resistance calls."
+    },
+    {
+      "id": "NF000186.1",
+      "targets": [
+        "blaZ",
+        "mecA",
+        "mecC"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "Specific BlaI regulator; supporting context only.",
+      "context_gene": "blaI",
+      "evidence_type": "regulatory_context",
+      "mechanism": "resistance-system regulation"
+    },
+    {
+      "id": "NF033108.1",
+      "targets": [
+        "blaZ",
+        "mecA",
+        "mecC"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "Specific BlaR1 sensor; supporting context only.",
+      "context_gene": "blaR1",
+      "evidence_type": "regulatory_context",
+      "mechanism": "resistance-system regulation"
+    },
+    {
+      "id": "NF000243.1",
+      "targets": [
+        "mecA",
+        "mecC"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "mecA-type MecI repressor; supporting context only.",
+      "context_gene": "mecI",
+      "evidence_type": "regulatory_context",
+      "mechanism": "resistance-system regulation"
+    },
+    {
+      "id": "NF000244.1",
+      "targets": [
+        "mecA",
+        "mecC"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "mecC-type MecI repressor; supporting context only.",
+      "context_gene": "mecI",
+      "evidence_type": "regulatory_context",
+      "mechanism": "resistance-system regulation"
+    },
+    {
+      "id": "NF033109.1",
+      "targets": [
+        "mecA",
+        "mecC"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "Specific MecR1 sensor; supporting context only.",
+      "context_gene": "mecR1",
+      "evidence_type": "regulatory_context",
+      "mechanism": "resistance-system regulation"
+    },
+    {
+      "id": "NF000401.1",
+      "targets": [
+        "vanH",
+        "vanA",
+        "vanX"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "VanR-A regulator; supporting context only.",
+      "context_gene": "vanR_A",
+      "evidence_type": "regulatory_context",
+      "mechanism": "resistance-system regulation"
+    },
+    {
+      "id": "NF033091.0",
+      "targets": [
+        "vanH",
+        "vanA",
+        "vanX"
+      ],
+      "specific_targets": [],
+      "parent_models": [],
+      "note": "Multi-type VanS-family sensor; does not establish a VanA-specific sensor allele.",
+      "context_gene": "vanS_family",
+      "evidence_type": "regulatory_context",
+      "mechanism": "resistance-system regulation"
     }
   ],
   "source_sha256": "fe347e05dcb21e2e9b1761b190ab67cdfeb8e83242921fd8b451f536c2f7f735"

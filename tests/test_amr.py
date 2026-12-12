@@ -27,8 +27,9 @@ class PanelTests(unittest.TestCase):
         self.assertEqual(len(config['targets']), 41)
         self.assertEqual(resolve_name('amr'), 'AMRGenie')
         models, _ = load_models('AMRGenie')
-        self.assertEqual(len(models), 46)
-        self.assertEqual(sum(m.policy == 'tc' for m in models), 27)
+        self.assertEqual(len(models), 53)
+        self.assertEqual(sum(m.properties['evidence_type'] == 'amr_family' for m in models), 27)
+        self.assertEqual(sum(m.properties['evidence_type'] == 'regulatory_context' for m in models), 7)
         # Important naming collision: the generic NCBI DfrA model is not S. aureus DfrS1.
         self.assertNotIn('NF000330.1', {m.model_id for m in models})
         specific = {t for m in models for t in m.properties['specific_targets']}
@@ -99,6 +100,10 @@ class ReferenceTests(unittest.TestCase):
             family=read(root/'out/amr_family_hits.csv')
             self.assertTrue(family)
             self.assertTrue(all(r['evidence_type']=='amr_family' for r in family))
+            fusion_id=next(c['protein_id'] for c in controls if c['gene']=="aac(6')-Ie")
+            fusion=[r for r in family if r['protein_id']==fusion_id]
+            self.assertTrue(fusion)
+            self.assertTrue(all(r['amr_evidence']=='fusion_architecture_supported' for r in fusion))
             markers=read(root/'out/amr_marker_summary.csv')
             self.assertEqual(len(markers),82)
             self.assertTrue(all(r['status']=='not_assessed_nucleotide' for r in markers if r['target']=='23S rRNA'))
